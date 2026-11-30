@@ -17,6 +17,7 @@ Use these sibling-relative links in this repository or when the linked skills ar
 | Runnable foundations, code changes, ownership correction | [implementation-quality](../../implementation-quality/SKILL.md) | Keep ordinary implementation here; avoid loading it for a trivial mechanical edit. |
 | Frontend state, navigation, caching, loading and recovery | [frontend-system-principles](../../frontend-system-principles/SKILL.md) | Add for interactive system boundaries rather than every CSS edit. |
 | Sustained measured performance improvement | [saas-perf-hillclimb](../../saas-perf-hillclimb/SKILL.md) | Require a target and empirical comparison; keep one-off fixes with implementation. |
+| Benchmark-driven Git experiment loop | [autoresearch](../../autoresearch/SKILL.md) | Select for a user-authorized loop with automatic keep or rollback, durable experiment history, or review branches. |
 | Code, migration, correctness and ownership review | [cqt-review](../../cqt-review/SKILL.md) | Keep the review read-only. |
 | Discover and compare structural improvements | [architecture-candidate-finder](../../architecture-candidate-finder/SKILL.md) | Return evidence and options before implementing a redesign. |
 | Challenge an uncertain decision-critical claim | [adversarial-review](../../adversarial-review/SKILL.md) | Use bounded counterexamples; avoid adding a routine second review. |

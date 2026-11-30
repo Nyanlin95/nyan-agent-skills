@@ -21,6 +21,17 @@
       "keywords": ["code quality"]
     }
   },
+  "autoresearch": {
+    "should_trigger": {
+      "prompt": "Run autoresearch on this benchmark. Keep faster experiments and retain the rejection history.",
+      "keywords": ["autoresearch"]
+    },
+    "should_not_trigger": {
+      "instead": "cqt-review",
+      "prompt": "Review the code quality of this benchmark change. Identify concrete defects in the diff.",
+      "keywords": ["code quality"]
+    }
+  },
   "build-html-prototype": {
     "should_trigger": {
       "prompt": "Make a disposable HTML prototype of this returns kiosk for interaction tests in the browser. Put everything in one folder I can delete after the demo.",

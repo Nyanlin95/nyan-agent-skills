@@ -1,0 +1,4 @@
+interface:
+  display_name: Autoresearch
+  short_description: Run benchmark-guided experiments with automatic Git verdicts and durable learnings.
+  default_prompt: Use $autoresearch to run or resume a measured experiment loop on a dedicated Git branch.
