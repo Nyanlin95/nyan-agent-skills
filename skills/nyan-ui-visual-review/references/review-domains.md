@@ -9,6 +9,7 @@ in the skill's spatial reference and non-UI checks in its media reference.
 - Check visible focus and full keyboard operation.
 - For dialogs and overlays, check focus entry, containment, and restoration.
 - Check accessible names, labels, input types, and error announcements.
+- Check interactive tap and hit-target sizing (at least 44 px or expanded hit area where appropriate).
 - Check that color is not the only state indicator.
 - Check dynamic content announcements.
 - Check reduced-motion behavior.
@@ -38,6 +39,8 @@ in the skill's spatial reference and non-UI checks in its media reference.
 - Record responsive evidence for the in-scope routes; a desktop-only test or screenshot does not prove responsive behavior.
 - Use existing responsive and reduced-motion checks where relevant; do not treat a mocked `matchMedia` test as rendered reflow or motion proof.
 - Check safe areas, sticky regions, overflow, and clipped actions.
+- Check that icons do not shrink in flex rows, grid tracks do not overflow (`minmax(0, ...)` / `min-w-0`), overlays stay within viewport bounds, and nested border radii remain concentric.
+- Check that open menus or popovers do not scroll the background page unintentionally, and gate hover styles for pointer devices so hover states do not stick after touch taps.
 - Check logical direction properties and RTL behavior.
 - Check localization growth and wrapping.
 - Check cues for hidden or progressively disclosed content.
@@ -55,10 +58,10 @@ in the skill's spatial reference and non-UI checks in its media reference.
 
 ## Typography
 
-- Check that the application loads the intended font files, weights, and styles.
+- Check that the application loads the intended font files, weights, and styles, preferring compressed web fonts (such as `.woff2`) over uncompressed `.ttf` or `.otf` assets.
 - Check semantic type roles instead of raw size changes.
 - Check heading order, line height, letter spacing, and readable measure.
-- Check wrapping for headings, controls, and translated text.
+- Check wrapping for headings, controls, and translated text, using balanced or orphan-avoiding wrapping (`text-wrap: balance` / `pretty`) where appropriate.
 - Use tabular numbers when values change or align in columns.
 - Make truncated content available through expansion or another accessible path.
 - Keep mobile text inputs large enough to avoid unwanted viewport zoom.
@@ -67,10 +70,10 @@ in the skill's spatial reference and non-UI checks in its media reference.
 ## Color
 
 - Check semantic color roles before individual color values.
-- Measure text and control contrast in each relevant theme.
+- Measure text and control contrast in each relevant theme (using perceptual contrast such as APCA alongside WCAG where applicable).
 - Check disabled, selected, warning, error, and success states.
 - Check that charts and statuses remain clear without color.
-- Check light and dark theme behavior.
+- Check light and dark theme behavior, keeping theme pairs synchronized through semantic tokens rather than one-off per-element overrides.
 - Check gradients and palette steps for visible discontinuities.
 - Check whether wide-gamut colors have safe fallbacks.
 - Preserve the project color space and token system unless evidence shows a defect.
@@ -81,6 +84,6 @@ in the skill's spatial reference and non-UI checks in its media reference.
 - Separate structural borders from decorative depth.
 - Check icon weight, size, alignment, and state behavior.
 - Apply the spatial-motion reference's ownership, sequencing, and intermediate-state checks.
-- Do not use `transition: all`.
+- Do not use `transition: all`, no-op transitions, or per-frame layout-triggering animations (`width`, `height`, `top`, `left`, `margin`, `padding`); prefer compositor-friendly `transform` and `opacity`.
 - Check initial render, entry, exit, hover, press, loading, and reduced-motion states.
 - Preserve the project motion language unless evidence shows a defect.

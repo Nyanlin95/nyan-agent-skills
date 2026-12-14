@@ -210,22 +210,37 @@ Align single-line icon feedback centrally. Define multiline alignment explicitly
 ### Tokens express purpose
 
 Use semantic roles such as page surface, card surface, field surface, muted text,
-quiet icon, and destructive feedback. Raw palette values belong in the token owner.
-Differentiate adjacent surfaces in actual compositions, including nested cards.
-Do not add borders as a universal substitute for a missing surface hierarchy.
+quiet icon, and destructive feedback. Raw palette values, hardcoded lengths, and
+arbitrary colors belong in the token owner, not at component call sites. Do not add
+one-off theme overrides (such as ad-hoc dark-mode palette classes) at call sites;
+update the semantic token owner instead. Differentiate adjacent surfaces in actual
+compositions, including nested cards. Do not add borders as a universal substitute
+for a missing surface hierarchy.
 
 Keep focus treatment visible and singular. The product specifies its thickness,
 offset, contrast, and states. Focus indication and resting boundaries have different jobs.
 
 ### Components carry the default design
 
-Prefer a small set of clear variants over arbitrary style overrides. Separate
-appearance from semantics: links navigate, buttons perform actions, and selection
-controls expose selection. Icon-only buttons still need accessible names.
+Use existing design-system primitives instead of rebuilding raw HTML controls or
+creating duplicate local components named after core primitives. Name components
+after their role rather than specific pages or variants, and require complete
+composition for multi-part primitives (such as pairing triggers with their panels).
 
-Reuse approved icon libraries through one adapter. Avoid mixing replacement icons,
-handmade SVGs, and library icons for the same meaning. Brand assets remain distinct.
-Use tooltips for information that helps the task, not automatic repetition of labels.
+Prefer a small set of closed, union-typed variants over open `string` props or
+arbitrary style overrides. Restrict `className` overrides on primitives to layout,
+positioning, sizing, and spacing rather than restyling surface colors or borders, and
+prefer shorthand utilities where the styling system provides them. Flag and remove
+deprecated component names, legacy props, and obsolete import paths.
+
+Separate appearance from semantics: links navigate, buttons perform actions, and
+selection controls expose selection. Icon-only buttons still need accessible names.
+
+Enforce import boundaries between client UI components and server-only modules,
+database clients, or restricted internal layers. Reuse approved icon libraries
+through one adapter. Avoid mixing replacement icons, handmade SVGs, and library
+icons for the same meaning. Brand assets remain distinct. Use tooltips for
+information that helps the task, not automatic repetition of labels.
 
 ## Reuse established interaction mechanics
 
