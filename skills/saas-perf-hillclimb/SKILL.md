@@ -37,7 +37,9 @@ Use these as ceilings when the user gives none.
 2. Run the guard and record a green result.
 3. Run an A/A baseline: the unchanged system measured at least five times.
 4. Record the median and spread as the noise floor.
-5. Freeze the harness and record the relevant source, fixture, and configuration identities.
+5. Freeze the harness and record the relevant source, fixture, configuration, execution host and worker limits.
+
+Separate scheduling changes from product improvements. If competing work, throttling or a change in worker count disrupts a comparison, repeat the affected baseline and candidate under matched conditions. When concurrency itself is the experiment, hold the workload and other limits fixed and compare errors as well as speed.
 
 If the harness cannot separate an easy case from the complaint case, revise the workload or metric before continuing.
 

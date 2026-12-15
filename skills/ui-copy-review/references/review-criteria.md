@@ -6,6 +6,7 @@ Use only the sections relevant to the changed interface states. Prefer product e
 
 - Name the action or destination, not the control's appearance or location.
 - Use the same term for the same object and different terms for different effects.
+- Trace similar calls to action to their actual destinations or recipients. Flag a mismatch between the promise and the result, including locale switches that silently land on a different page. Mark untested routes as unverified.
 - Distinguish navigation, selection, filtering, submission, saving, publishing, and destructive actions.
 - Make visible labels and accessible names equivalent in meaning.
 - Give icon-only controls an accessible name that describes their effect.

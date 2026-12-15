@@ -54,6 +54,12 @@ Use Omelet plus at least one bounded specialist when an unnegated user prompt na
 
 Set delegated model and effort explicitly where supported; use bounded context when full inheritance conflicts. Interpret “light” as `low`. Split mixed assignments by responsibility and keep reviewers non-mutating. Obtain a user-selected alternative when a required combination is unavailable; never silently substitute. Distinguish saved configuration from the active session.
 
+Match a user-specified provider, model and effort together against current host capabilities. Check the returned identity before counting a requested review. Mark an unconfirmed identity as unverified and a missing reviewer as absent. Carry a change of preference into future dispatches without replacing an active reviewer the user asked to keep.
+
+## Size heavy work to the machine
+
+Before a heavy build, test batch, render, large download or parallel local workload, [check capacity on the execution host](references/machine-load.md). Apply the resulting budget to new work, including nested workers and simultaneous delegates. Recheck on a stall, material workload change or before increasing concurrency. Skip sampling for ordinary reads, edits and lightweight checks.
+
 ## Delegate bounded work
 
 Assign an objective, owned paths, required skills, shared-state constraints, success and failure checks, and explicit prohibitions. Use available host capabilities within existing authority; never describe a path contract as enforced isolation. Read [delegation.md](references/delegation.md) for bounded repository readers, parallel execution, and runtime acceptance.
@@ -88,9 +94,11 @@ Use focused checks by default. Add independent non-mutating review when it can c
 
 Carry existing user authorization forward without expanding it. Follow repository branch and delivery rules. Require explicit authority for destructive actions, purchases, credential changes, external writes, and material scope expansion unless already authorized. Isolate mutation tests from live data and user profiles. Verify exact process identities and filesystem targets before stopping, deleting, or moving them.
 
+Before an authorized external write, match the active account or tenant, project and environment to the intended destination using a read-only check. Resolve conflicts before writing, especially after a handoff or account switch. Verify the result at that destination. A working login or reachable URL alone cannot identify the owner.
+
 ## Authorize release workflows
 
-Treat plain orchestration and skill routing as no authority to commit, push, create PRs, merge, or deploy. Read [release.md](references/release.md) for authorized full/release work, promotion, deployment boundaries, and PR monitoring. Preserve required hooks and checks.
+Treat plain orchestration and skill routing as no authority to commit, push, create PRs, merge, or deploy. Read [release.md](references/release.md) for authorized preview links, full/release work, promotion, deployment boundaries, and PR monitoring. Preserve required hooks and checks.
 
 ## Write local orchestration policy or configuration
 

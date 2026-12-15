@@ -47,8 +47,14 @@ for non-DOM artifacts.
 10. Compare the same content, viewport, and state.
 11. Retain paths and conclusions instead of repeatedly loading image data.
 
-Do not capture every route or state in advance. Expand only when a finding, shared
-owner, responsive transition, or release risk requires another state.
+For parity across builds or environments, pair captures by route, locale, content,
+viewport, zoom and interaction state. Record both build identities and the final
+URLs after redirects. Inspect the ordinary visitor path as well as any diagnostic
+preview. Label mismatched inputs, missing assets and unreachable cases separately.
+Report matched, different and unverified cases across the requested scope.
+
+Exercise both sides of a changed breakpoint and the widest affected layout.
+Expand beyond the requested states only for a finding, shared owner or release risk.
 
 ## Compact evidence packet
 

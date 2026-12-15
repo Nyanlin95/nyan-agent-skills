@@ -284,6 +284,8 @@ Do not animate layout merely to hide latency or block the next action.
 
 Define a frequent user action, its readiness/completion signal, and the metric boundary before optimizing it. Measure the same action with controlled content, build, cache state, and external substitute or provider lane. Keep wire bytes, decoded bytes, request counts, main-thread work, database activity, and elapsed time distinct; do not sum overlapping spans or call a local sample a production percentile.
 
+For a slow transition, time the interval from input to visible acknowledgement separately from the time to usable content. Follow the same interaction across redirects, nested loaders and retries. Check whether each stage restarts a feedback delay or drops the pending state. Compare cold entry with a warm return on the reported route. A faster response alone cannot prove the interface reacted promptly.
+
 Drive the real browser or API journey rather than invoking collector internals or manufacturing busy work. Require the named scenario and its necessary measurement fields to be present before evaluating a budget. Missing data is unavailable evidence, not zero cost. Keep diagnostics bounded and free of prompts, credentials, or raw private content.
 
 Remove unnecessary work at its owner before adding prefetch, caches, or memoization. Preserve authorization, effect ordering, durability, and useful feedback. Update a baseline or budget only for an explained workload or contract change with matched before/after evidence; do not loosen it merely because a regression fails.

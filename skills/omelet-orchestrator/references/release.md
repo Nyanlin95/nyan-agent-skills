@@ -12,6 +12,8 @@ A `release` workflow authorizes publication through the repository's delivery co
 
 ## Separate development, promotion and deployment
 
+For a requested preview link, verify the intended build at the shared address from the recipient's access context where possible. Exercise the requested entry route and a critical asset or interaction. Check for localhost redirects, login requirements and unintended exposure. Report expiry or stop conditions and any unverified recipient access. Recheck the link after a rebuild or tunnel change.
+
 Follow the repository's branch model. When it uses a permanent development branch and a permanent production branch, start each change in a temporary branch from the development line, integrate through its PR path and preserve both permanent branches. Delete a temporary branch only when cleanup is authorized and fresh remote ancestry proves it merged. Do not open another integration PR solely to synchronize equivalent contents.
 
 Assign each check to its decision: focused development feedback, complete release-candidate qualification, merge-equivalence verification or deployment readiness. Run the complete required qualification at the release checkpoint, then reuse it through the canonical runner when merge equivalence is proved. Do not repeat the full suite after every merge or rebuild the same artifact solely for branch bookkeeping. Retain separate builds when production configuration changes their inputs.

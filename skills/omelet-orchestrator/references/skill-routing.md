@@ -20,6 +20,7 @@ Use these sibling-relative links in this repository or when the linked skills ar
 | Benchmark-driven Git experiment loop | [autoresearch](../../autoresearch/SKILL.md) | Select for a user-authorized loop with automatic keep or rollback, durable experiment history, or review branches. |
 | Code, migration, correctness and ownership review | [cqt-review](../../cqt-review/SKILL.md) | Keep the review read-only. |
 | Discover and compare structural improvements | [architecture-candidate-finder](../../architecture-candidate-finder/SKILL.md) | Return evidence and options before implementing a redesign. |
+| Project vision or acceptance policy | [vision](../../vision/SKILL.md) | Select for an explicit vision draft or revision. Keep ordinary implementation plans with the project owner. |
 | Challenge an uncertain decision-critical claim | [adversarial-review](../../adversarial-review/SKILL.md) | Use bounded counterexamples; avoid adding a routine second review. |
 | Shared hooks, CI agreement, recurring defects and budgets | [local-git-gates](../../local-git-gates/SKILL.md) | Keep regression tests in their owning suite and recurring enforcement in the existing gate. |
 | Visual foundations, geometry, composition and verdict | [nyan-ui-visual-review](../../nyan-ui-visual-review/SKILL.md) | Follow the entrypoint's required visual pair; retain its grid, evidence, and verdict ownership. |

@@ -30,14 +30,14 @@ Simulate real people using an app, find where it fails them, and prove it with e
 | Turn logs into severity-ranked findings, a verdict and a hand-off | [User Testing Findings Report](../user-testing-findings-report/SKILL.md) |
 
 ## The workflow
-1. **Intake (5 minutes, never skip).** Get: the app URL or build, who it is for, the top 3 jobs it must do, what is out of bounds, test accounts and test data, what is safe to click. Read [intake-checklist.md](references/intake-checklist.md). If the app is live with real data or money, stop and agree safe rules first (see Safety).
-2. **Map the app.** Explore as yourself first, with no persona: list screens, entry points, the main flows, forms, destructive actions, and the places state changes. Note anything surprising.
+1. **Confirm intake.** Use the [intake checklist](references/intake-checklist.md) to establish the running build, audience, priority jobs, test identities, data and safe actions. Reuse confirmed details and resolve material gaps before the affected steps.
+2. **Map the app.** Apply the safety rules below before opening a route. Use source or existing captures for uncertain paths. Identify screens, entry points, flows, forms and effects without giving first-time testers the map.
 3. **Pick personas.** Choose 4 to 6 from the persona library that fit this app, always including one goal-driven user, one impatient or distracted user, one random clicker, and one first-timer. Add personas the app's audience needs (for example a store owner, a child, a buyer comparing prices).
 4. **Write scenarios.** One scenario per persona per important situation, each with a start state, a want, a stop condition and what success looks like to that persona. Build the matrix (persona x scenario x environment) and choose the smallest set that covers the risk. Read [expectation-matrix.md](references/expectation-matrix.md).
-5. **Run sessions.** One session per row. Stay in character, act one step at a time, narrate what you expected and what happened, capture a screenshot at each decision and at each problem.
-6. **Run a chaos pass.** At least one seeded random-input run per main flow.
+5. **Run sessions.** Follow the [session runner](../user-testing-session-runner/SKILL.md) once per selected case. Keep observations and safe evidence separate for each case.
+6. **Run a chaos pass.** Follow the [chaos skill](../user-testing-chaos-and-random-input/SKILL.md) for seed coverage on isolated flows. Report excluded flows.
 7. **Report.** Merge duplicates, rank by severity and by how many personas hit it, give a verdict, list what was not tested.
-8. **Hand off and re-test.** Send fixes to whoever builds. After a fix, re-run only the failed sessions and the chaos seed that found it.
+8. **Plan the next round.** Replay failed sessions and seeds on the verified new build. For a broader round, retain comparable cases and add new stresses separately. Distinguish newly exposed issues from regressions on previously passing cases.
 
 ## Expectations to cover (fill in more as the app needs)
 Every session carries at least one of these. Name it in the scenario.
@@ -62,9 +62,10 @@ Every session carries at least one of these. Name it in the scenario.
 - **Cleared by hiding**: closing the finding by hiding the symptom. Fix: re-test the original session.
 
 ## Safety (the rules for every session)
-- Use test accounts, test data and a staging or local build whenever one exists.
-- Never place a real order, send a real message or email, post publicly, delete real data, or change real settings. Stop at the last confirmation step and record it.
-- Never enter real personal data, real payment details or real credentials into an app under test unless the owner supplied a test account for that purpose.
+- Apply these limits from setup and mapping through reset and replay. Verify the target, role, tenant and test data before interaction. Check each relevant integration separately. A local app or test login can still call a live service.
+- Use synthetic data and authorized test credentials. Keep credentials, personal data and private content out of screenshots, logs and reports.
+- Exercise effects only within an authorized, isolated test path. Verify the actual recipient or sink, payment mode and persistence boundary as applicable. Account for read receipts on open, autosave, delayed sends, retries and reconnects. If any relevant effect is live or uncertain, stop before triggering it.
+- Keep real orders, charges, sends, public posts, invitations, deletions and account changes outside simulated testing. Continue safe observations and record what the boundary prevented.
 - Adversarial and abusive-input personas run only on apps the user owns, on test data.
 - Respect rate limits and robots rules; do not load-test someone else's site.
 - If a session hits something private, record that it exists, not its contents.

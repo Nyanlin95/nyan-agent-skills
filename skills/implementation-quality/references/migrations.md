@@ -6,6 +6,8 @@ Step-by-step lifecycles for moving behavior to a new owner and for changing pers
 
 Use a fork only as a temporary parallel implementation. Do not make the fork a second permanent owner.
 
+For a multi-part replacement, derive the starting inventory from actual entry points, consumers and build or publication inputs. Track what still reaches the old owner separately from what has moved and what has passed parity. Reconcile the same inventory at each requested checkpoint and explain scope changes. A zero count for one file type can still hide adapters, dependencies or old routes.
+
 Use these steps to move behavior to a new owner:
 
 1. List the current owner, callers, behavior, failures, and old-owner tests.
@@ -26,7 +28,7 @@ If both paths cannot use the same input, use contract fixtures or recorded outpu
 
 Do not add separate features, policies, or callers to the fork.
 
-If the parity test finds an intentional difference, stop the migration. Ask the user to select the required behavior and owner.
+Test an approved difference against the new contract. Preserve unrelated behavior, design and wording. Isolate any unresolved difference and ask only when it changes the intended outcome. Continue independent transfers.
 
 ## Schema and data migration lifecycle
 

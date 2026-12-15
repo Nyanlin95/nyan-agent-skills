@@ -15,6 +15,7 @@ Part of the [User Testing Playbook](../user-testing-playbook/SKILL.md). A person
 ```
 Name / label:
 Who they are (one line, plain):
+Access needed for this goal (role, membership or signed-out state and what must stay unavailable):
 What they want right now (one sentence, in their words):
 Why it matters to them / what happens if it fails:
 State of mind: patience (seconds before giving up), tech skill (low/med/high), attention (focused / distracted)
@@ -43,9 +44,11 @@ Rules: one want per persona; give a patience number so "gave up" is a decision, 
 15. **The Non-Native or Different-Locale User.** Other language, date and number formats, long words, right-to-left text. Judges: is anything cut off or confusing.
 16. **The Rule-Breaker (adversarial, owner-approved only).** Pastes very long text, special characters, emoji, script tags, negative numbers, empty fields, repeated submits, stale links, someone else's id. Judges: does it fail safely. Only on an app the user owns, on test data.
 17. **The Helper-Seeker.** Gets stuck on purpose to see what help exists: error messages, support, docs, chat.
-18. **The Sharer.** Shares or exports something and opens it as a stranger. Judges: does the shared view work without sign-in or leaking private data.
+18. **The Sharer.** Opens an approved test link or synthetic export in a separate recipient context. Checks that the intended recipient can use it and an outsider cannot see restricted data.
 
 Add domain personas when the audience needs them, such as a store owner, a teacher, a parent, a trader, a child, an admin, a team member who was invited. Take them from the app's real users when you can.
+
+Keep persona behavior separate from access rights. When two people see different sides of the same action, pair the initiator with the affected recipient. Give each a goal and expected visibility. Never grant extra access just to finish the scenario.
 
 ## How to adapt personas to an app
 1. From the intake, list the real audiences and their top jobs. Make at least one persona per audience.

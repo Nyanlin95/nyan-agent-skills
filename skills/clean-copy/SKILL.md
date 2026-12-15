@@ -33,6 +33,7 @@ Examples:
 ## Work on strings in context
 
 - Read each string beside its label, value, field, button, and nearby copy. Judge redundancy in context.
+- Before shortening nearby actions, check where each leads and who will see the result. Keep the shortest distinction that prevents a wrong choice, such as `Reply to customer` and `Add private note`.
 - Cut whole clauses before trimming individual words.
 - Report a batch as `file:line` with the current string and either a replacement or `cut`. Name the failed check in a few words.
 - Leave copy that passes the checks unchanged.

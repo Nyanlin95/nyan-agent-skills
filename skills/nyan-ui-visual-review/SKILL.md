@@ -40,6 +40,8 @@ Read [Grid contract and audit](references/grid-contract.md) for the declaration 
 6. Feed each confirmed issue back to the owning component, layout, style, template, asset, or transition.
 7. Reassess the resulting render and repeat the grid audit before closing a finding.
 
+When the user selects a variant, compare against that exact version. Identify which traits they accepted and which they want changed. Check a protected sibling when a shared owner could alter it. Keep exploration, a selected direction and approval to propagate it distinct.
+
 Preserve the chosen visual language. Choose the grid to serve the brief, then enforce its declared rules. Support intentional asymmetry, expressive typography, and optical adjustments through recorded exceptions that survive rendered verification.
 
 ## Establish a coherent project system

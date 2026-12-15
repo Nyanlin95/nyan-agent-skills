@@ -1,20 +1,18 @@
 # User test report
 
 ## Verdict
-Block / Fix before release / Release with known issues / Looks good for the tested scope. Three lines of reasons.
+Apply the [verdict rules](../../user-testing-findings-report/SKILL.md#verdict). State the reasons and any required cases still missing proof.
 
 ## Top findings
-1. [Severity] Title - one-line effect on the user - screenshot
-2. ...
-3. ...
+List confirmed findings by severity with a one-line effect on the user and a safe evidence reference. Omit this section when there are none.
 
 ## Scope and method
-App, build, date, environment. Personas (with wants), number of sessions, seeds, what was driven by random input.
+App, running build, date, environment, live and simulated effects. Personas, number of sessions, seeds, replayed cases and new coverage.
 All findings come from simulated users.
 
 ## Outcome table
-| Persona | Scenario | Result | Steps | Hesitations | Errors |
-| - | - | - | - | - | - |
+| Case ID | Round / build | Persona | Scenario | Result | Evidence or blocker | Steps | Hesitations | Errors |
+| - | - | - | - | - | - | - | - | - |
 
 ## Findings (full list)
 Use the finding format from the Findings Report skill: id, severity, where, who hit it, what happened, expected, evidence, steps to repeat, confidence, optional hypothesis, suggested direction.

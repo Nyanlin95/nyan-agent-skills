@@ -22,10 +22,10 @@ Keep the reading assignment non-mutating through its task contract rather than c
 ## Run parallel work within host capacity
 
 1. Use parallel agents when independent work can save time or improve quality.
-2. Follow the host's available capacity instead of setting an Omelet agent limit or allowing only one subagent at a time.
+2. Respect the host's agent slots and share the [machine budget](machine-load.md) across delegates that run heavy work on the same machine.
 3. Parallelize only independent read-only work or disjoint write scopes that share no file, invariant, state owner, or integration point.
 4. Keep one writer for each path and canonical decision.
-5. Serialize only the work that conflicts over shared state or an integration boundary; keep independent work running.
+5. Serialize conflicting work and stagger heavy batches under pressure. Continue independent lightweight work.
 
 ## Separate local CI from agent acceptance
 

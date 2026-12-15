@@ -15,7 +15,7 @@ What each kind of user judges the app by, what to watch for, and which personas 
 | Be included | Keyboard, focus, labels, contrast, zoom, motion, target size | Accessibility User, One-Thumb |
 | Feel fast | First response under ~1 s, progress for slow work, no layout jumps | Skimmer, One-Thumb |
 | Get help | Findable help, useful errors, a human route | Helper-Seeker |
-| Share and return | Shared view works for a stranger, nothing private leaks, returns to the same place | Sharer, Returning User |
+| Share and return | Intended recipient can open the result, outsiders see no restricted content, return restores context | Sharer, Returning User |
 | Understand fast | Purpose clear in 5 seconds, right audience filtering | Wrong-Audience, Skimmer |
 
 How to build the matrix: rows are scenarios, columns are persona, environment, expectation, priority. Cover every top job with an Achiever and a First-Timer; add one scenario per other expectation that matters for this app; skip the rest and say so.

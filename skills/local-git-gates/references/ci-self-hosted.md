@@ -23,6 +23,7 @@ Keep untrusted pull-request code outside privileged persistent runners and crede
 - Project local rerun commands and CI jobs from the same canonical plan. Bind the plan handed between jobs to its digest, candidate, and base. Reconstruct expected jobs and case identities in the final verifier. Require passing evidence from every selected job before completing the stable gate status.
 - If the repository supports routing-only qualification, classify the exact committed range using trusted policy. Narrow only proven selection and projection edits that preserve execution, discovery, prerequisites, coverage guards, and receipt verification. Include the normal obligations from every other changed path. Exercise narrow, mixed, unknown, and full-release cases through the public planner.
 - Size concurrency to verified eligible runner capacity and fixture isolation. Default to serial execution when jobs share mutable resources. When evaluating CI speed, compare the same cases in cold, warm, and failed-job replay trials. Record elapsed time to the final gate, total runner minutes including failed attempts, and time spent in queue, setup, execution, and verification. Label local measurements and unavailable hosted timings.
+- For runners sharing one machine, apply [Omelet's capacity check](../../omelet-orchestrator/references/machine-load.md) across the runner services and their worker pools. Separate a queued job from a running check with stalled output. Keep per-run scheduling decisions out of the gate's coverage and pass criteria.
 
 ## Own persistent state
 

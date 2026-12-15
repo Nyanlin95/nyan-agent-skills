@@ -14,7 +14,7 @@
 
 ## Boundaries
 - Safe to click / never click (delete, pay, send, publish, invite, sign out).
-- Real services behind the app (payments, email, SMS, social posting): are they in test mode?
+- Identify which services are real, simulated or unavailable, including sign-in, model calls, storage, payments and delivery. Verify isolation before exercising side effects.
 - Rate limits, quiet hours, who must not be disturbed.
 - Out of scope areas.
 
@@ -26,7 +26,7 @@
 - Questions (can people sign up alone? is the checkout clear? is it fun?).
 - What a good result looks like and who receives the report.
 
-## Stop and ask when
-- The app is live with real data or money and no test mode exists.
-- Credentials or personal data are needed that were not provided.
-- The app appears to block automation on purpose (do not work around it).
+## When a required case is blocked
+- Stop before a live or uncertain effect. Continue independent safe cases.
+- Use the approved access channel for missing test credentials. Request a synthetic fixture if real personal data would be needed.
+- Respect deliberate automation blocks. Record the missing coverage and what would allow the case to resume.

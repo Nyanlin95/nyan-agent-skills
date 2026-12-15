@@ -21,6 +21,7 @@ Environment: (device, viewport, browser, network, locale, theme, input method)
 What they want (their words):
 What they do first (their likely first move, not the intended one):
 Success (from their point of view):
+Observable proof of success (receipt, persisted state, delivery to a test sink, or other expected result):
 Failure signals (what would make them give up or distrust):
 Stop condition: (goal met / patience limit / blocked / reached the confirm step)
 Safety: (test data used, what must not be submitted)
@@ -42,7 +43,7 @@ Expectation type: (achieve / entertain / explore / compare / recover / random / 
 - Entertainment: a session with no goal that should still feel good and have a next thing to do.
 
 ## Test matrix
-Rows are scenarios; columns are persona, environment, expectation, priority.
+Give each scenario, persona and environment combination a stable case ID. Record its expectation, priority and whether the case is required for the requested verdict. Keep the ID across comparable rounds.
 1. List the top 3 jobs from intake. Each job gets at least one Achiever scenario and one First-Timer scenario.
 2. Add each persona's best-fit situation from the list above.
 3. Add environments for risk, not for completeness: one small phone viewport, one desktop, one slow or offline case, one keyboard-only run. Do not multiply every scenario by every environment.
@@ -53,6 +54,7 @@ Rows are scenarios; columns are persona, environment, expectation, priority.
 - Write the want as the persona would say it, not as the feature name. "Find something to give my sister" is a scenario; "use search" is not.
 - Never name the buttons in the scenario. The tester finds them or fails to.
 - Give each scenario a stop condition and a patience limit; open-ended sessions drift.
+- Define the permitted stopping point separately from success. Reaching a review screen can prove that a user can inspect an order. Completing an order requires evidence of the resulting state.
 - Include the first wrong move a real person would plausibly make; that is where most findings are.
 - Keep scenarios independent so a failed one does not block the others; give each its own start state.
 - For apps with an assistant or chat, include scenarios where the user is vague, changes their mind, asks for something the product cannot do, and asks for something risky.

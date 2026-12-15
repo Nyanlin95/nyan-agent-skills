@@ -14,4 +14,4 @@ The skills assume the agent can do these things. Check what you have, and say wh
 | Keep evidence | A folder of screenshots named by session and step; the session log file |
 
 If a capability is missing (for example no console access), say so in the report and lower confidence on findings that needed it.
-If the app is on the user's own computer, a local run uses that computer's browser and files; a hosted app can be tested from anywhere. Prefer local or staging builds for anything destructive.
+Confirm the test client can reach the intended build. Apply the [playbook safety rules](../SKILL.md#safety-the-rules-for-every-session) before setup, navigation or reset, including on local and staging builds.

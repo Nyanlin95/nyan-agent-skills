@@ -16,7 +16,7 @@ A good abstraction lets a caller express what it wants without taking ownership 
 Use this flow for changes to an existing implementation. For a blank or incomplete project, use the starting-project guidance below; do not search indefinitely for owners that do not yet exist. Use later sections only where relevant.
 
 1. Define the observable behavior, owner, safety boundary, and proof.
-2. When the change crosses a function boundary, sketch the types, signatures, and module structure first, as in pstack's `architect` skill.
+2. When the change crosses a function boundary, sketch the types, signatures and module structure first.
 3. Trace the current owner, direct callers, state, effects, and failure path.
 4. Choose the smallest complete ownership correction.
 5. Change one independently checkable unit at a time.
@@ -126,7 +126,7 @@ Read [generated-assets.md](references/generated-assets.md) for assets authored a
 
 ## Migrations
 
-Use a fork only as a temporary parallel implementation, prove parity before moving callers, and treat persisted schema or data changes as their own lifecycle. Read [migrations.md](references/migrations.md) and complete each lifecycle step in order. For a multi-unit migration, keep a decision trail in the format of pstack's `show-me-your-work` skill: one TSV row per step with what, why, evidence, and result.
+Use a fork only as a temporary parallel implementation, prove parity before moving callers, and treat persisted schema or data changes as their own lifecycle. Read [migrations.md](references/migrations.md) and complete each applicable lifecycle step in order. For a multi-unit migration, use the project's existing tracker or a compact table to record what moved, why, evidence, result and remaining work.
 
 ## Before finishing
 

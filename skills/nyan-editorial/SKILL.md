@@ -37,6 +37,8 @@ Respect visibility and embargoes. Private material stays out of public-facing dr
 
 Make one central idea or behavior clear. Let the form determine the opening and ending: an essay may establish stakes and extend an argument; a teaser may create anticipation; a launch may explain an offer; a service message may simply state the next action. Do not impose a 150-word rule, essay arc, confession, new terminology, or takeaway on every format.
 
+Separate tone, length and format. For a more direct voice, replace ceremonial phrasing with concrete facts while retaining the context the reader needs. Cut for space only where the brief or medium calls for it. For a copy-only handoff, keep approved wording, terminology and usage notes together and leave visual assets out unless requested.
+
 For campaigns, distinguish audience, moment, offer, proof, and action. Separate teaser sentiment from launch mechanics and reminders. Follow the approved emotional direction without invented personal stories or unsupported product effects. Preserve requested keywords, hashtags, and channel requirements.
 
 For repurposing, identify the usable thesis, scenes, quotations, examples, and proof points before variants. If the direction is clear, do this internally and deliver the requested copy. Stop for selection only when the angle materially changes the outcome or the user requested collaboration. Do not impose a quota of posts or platforms.

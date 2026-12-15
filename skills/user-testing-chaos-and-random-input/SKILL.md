@@ -28,13 +28,13 @@ Record the checks in the session log so a reader knows what was being watched.
 - Choose a numeric seed, write it down, and use it for every random choice (which element, which action, which input text). A run with the same seed and the same start state should repeat.
 - Choose the run length (for example 100 actions) and the time limit.
 - Choose the action mix. A good default: 55% click or tap a visible interactive element, 10% type into a field, 8% press a key (Tab, Enter, Escape, arrows, Space), 7% scroll, 6% Back or Forward or reload, 5% double-click or rapid repeat, 4% resize or rotate the viewport, 3% blur and refocus the window, 2% toggle network offline and online.
-- Restrict to the app under test: do not follow external links, and block the destructive actions named in the intake (delete, pay, send, sign out of the test account).
+- Apply the [playbook safety rules](../user-testing-playbook/SKILL.md#safety-the-rules-for-every-session). Restrict random actions to known safe targets on the isolated fixture. Exclude external navigation and unverified effects, including keyboard submission and replay on reconnect.
 
 ## 3. Input pool (for typing into fields)
 Empty; one space; a very long string (5,000 characters); text with accents, emoji, right-to-left text, combining characters; quotes, angle brackets and `<script>` text as plain text; a negative number, zero, a huge number, a decimal with a comma; a past and a far-future date; a URL; a line break; pasted rich text. Use only on apps the user owns, with test data.
 
 ## 4. Situations to force (not only random clicks)
-- Double-click or press Enter twice on every submit; click Submit while it is loading.
+- Double-click or press Enter twice on an isolated test submission. Repeat while it is loading and check the resulting effect count.
 - Back and Forward in the middle of a multi-step flow; reload on every step; open the same page in two tabs and change both.
 - Go offline mid-save, then online; slow the network.
 - Resize from desktop to phone width while a modal is open; rotate.
@@ -45,16 +45,16 @@ Empty; one space; a very long string (5,000 characters); text with accents, emoj
 
 ## 5. Run
 1. Start from a known state (fresh profile, same test data).
-2. Run the action loop. After every action, check the oracle in section 1; also take a screenshot at every 10th action, and at once when a check fires.
-3. When a check fires, stop and write: seed, action number, the last 10 actions, the screenshot, the console and network lines you can see.
-4. Replay with the same seed to confirm. If it repeats, shrink: remove actions from the start and middle while the failure stays, until you have the shortest sequence. If it does not repeat, say so and keep the seed.
+2. Log the ordered actions and targets using synthetic inputs. Check the oracle after each action and capture safe evidence at checkpoints and failures.
+3. When a check fires, stop and record the seed, action number, failing assertion and relevant sanitized diagnostics.
+4. Replay from the recorded fixture with the same seed. Compare the actual targets and actions with the failing sequence. If the UI changed the random choices, replay the recorded actions directly within the safe boundary. Shrink a reproduced failure to the shortest triggering sequence. Keep the seed and report any divergence.
 5. Continue with a new seed. Run at least 3 seeds per main flow in the first round.
 
 ## 6. Write it up
-Each failure gets: seed, minimal steps, expected versus actual, screenshot, which oracle check, and how many of the seeds hit it. Flaky failures are still findings, labelled "intermittent, seed N". Hand them to [User Testing Findings Report](../user-testing-findings-report/SKILL.md).
+Report the case ID, seed, minimal steps, expected and actual results, safe evidence, failed check and number of seeds affected. Label intermittent failures and hand them to [User Testing Findings Report](../user-testing-findings-report/SKILL.md).
 
 ## What not to do
-- Do not click delete, pay or send buttons in an app you do not own.
+- Stop the run if a target, account or service leaves the verified test boundary.
 - Do not hammer a site with requests; it is a user simulation, not a load test. Use pauses of at least 0.5 seconds between actions on hosted sites.
 - Do not count noise: failed requests to third-party trackers or ad hosts are not findings unless the UI breaks.
 - Do not call a run clean just because nothing crashed: also check data correctness and focus.
