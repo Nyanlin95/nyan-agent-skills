@@ -1,6 +1,6 @@
 # Layer guide
 
-Climb in this order. Each layer lists metrics, profiling tools, and candidates ordered cheapest first.
+Use the profile ranking from the main loop. Each layer lists metrics, profiling tools, and candidates ordered cheapest first.
 
 ## Database
 
@@ -67,7 +67,7 @@ Climb in this order. Each layer lists metrics, profiling tools, and candidates o
 
 - Metrics: throughput at target latency, error rate at 2x expected peak, saturation point.
 - Profile: k6, Locust, Artillery, or JMeter with realistic tenant mix, run against a non-production environment.
-- Candidates: apply the earlier layers' fixes to the first resource that saturates. Re-run the load test after each kept change.
+- Candidates: apply the relevant layer's fixes to the first resource that saturates. Re-run the load test after each kept change.
 
 ## Monitoring
 

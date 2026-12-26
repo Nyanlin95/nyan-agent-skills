@@ -5,24 +5,24 @@ description: Improve the measured performance of a SaaS product one layer at a t
 
 # SaaS Performance Hill Climb
 
-Improve one metric at a time with measured, reversible changes. Climb the stack one layer at a time in the order below. Keep a change only when the measurement proves it and correctness holds. Never claim a win from code inspection.
+Improve one metric at a time with measured, reversible changes. Work on one layer at a time, ranked by its measured contribution to the complaint. Keep a change only when the measurement proves it and correctness holds. Never claim a win from code inspection.
 
 ## Frame the climb
 
 1. Name the user complaint and the layer most likely to own it.
 2. Choose one metric and the direction that counts as better.
 3. Set a ceiling from the user's target or the default targets below.
-4. Choose a fast signal that runs in seconds and tracks the metric.
+4. Choose a fast signal for screening only. Define the end-to-end user metric and regression limits for P95, P99, memory and error rate before tuning.
 5. Define a guard: the tests and output checks that must stay identical.
 6. Fix the scope: the paths, services, and settings you may change.
-7. Split the inputs into a dev set for climbing and a holdout set for the final score.
+7. Split the inputs into a dev set for climbing and untouched holdout slices for checkpoints and a reserved final score.
 8. Set a budget in attempts or time.
 
 Ground each choice in a realistic workload: data size, tenant count, history depth, cache state, and concurrency. If no workload reproduces the complaint, fix the reproduction before climbing.
 
 ## Default targets
 
-Use these as ceilings when the user gives none.
+Use a default only when it matches the complaint metric and the user gives no target. Otherwise agree on a workload-specific ceiling.
 
 | Layer | Metric | Default ceiling |
 | --- | --- | --- |
@@ -33,21 +33,22 @@ Use these as ceilings when the user gives none.
 
 ## Build the harness
 
-1. Write one repeatable command that runs the workload and prints the metric, the error count, and a count of the work done.
-2. Run the guard and record a green result.
-3. Run an A/A baseline: the unchanged system measured at least five times.
-4. Record the median and spread as the noise floor.
-5. Freeze the harness and record the relevant source, fixture, configuration, execution host and worker limits.
+1. Print one summary line per run with the metric, completed work, errors and guardrail measurements. Count externally useful results independently of internal operations.
+2. Define expected work per input, any justified counting tolerance and the acceptable score range for a neutral simplification.
+3. Verify the guard on the original revision.
+4. Freeze the harness, fixtures, guards, workload, warmup, cache policy, host, worker limits and configuration. Record their identities.
+5. Run at least five interleaved A/A pairs on identical builds of the current best.
+6. Record the median and spread for each metric. Use the median absolute within-pair difference divided by the pooled median as its relative noise floor. For a zero median, predefine an absolute noise measure and meaningful absolute gain before proceeding.
 
 Separate scheduling changes from product improvements. If competing work, throttling or a change in worker count disrupts a comparison, repeat the affected baseline and candidate under matched conditions. When concurrency itself is the experiment, hold the workload and other limits fixed and compare errors as well as speed.
 
 If the harness cannot separate an easy case from the complaint case, revise the workload or metric before continuing.
 
-If the harness or fixtures are defective, stop the comparison, repair them, and rerun the affected baseline and candidate measurements under matched conditions. Do not compare results produced under incompatible conditions. Treat a holdout used to guide further tuning as development input and select fresh evaluation inputs.
+Keep the original revision reproducible for cumulative scores. Start with it as the current best.
 
 ## Profile before guessing
 
-Profile the current layer and rank where time goes. Ground each hypothesis in a named mechanism from the profile. Order candidates cheapest first:
+Profile the complaint end to end. Start with the largest actionable share of critical-path time or the limiting resource for capacity. Record why you skip any layer. Ground each hypothesis in a named mechanism from the profile. Order candidates cheapest first:
 
 1. Don't do it.
 2. Do it once, not again.
@@ -61,35 +62,48 @@ Read [layers.md](references/layers.md) for per-layer metrics, profiling tools, a
 
 ## Run the loop
 
-1. Read the decision log.
-2. Pick one hypothesis.
-3. Make one change for that hypothesis only.
-4. Run the guard.
-5. Measure with the frozen harness on the dev set.
-6. Accept only when the guard is green, p < 0.1 against the baseline samples, and the median improves by at least 3%.
-7. Revert only the candidate change when any condition fails, preserving unrelated edits.
-8. Log the attempt as kept or reverted.
-9. Keep each accepted change independently reviewable; commit only when authorized.
+1. Read the latest checkpoint and relevant log rows using [decision-log.md](references/decision-log.md).
+2. Pick one profile-backed hypothesis and record the current best as A.
+3. Make one reversible candidate B. Track lines added and removed.
+4. Run the guard and integrity checks below.
+5. Screen on dev with the frozen harness. Interleave fresh A and B runs in the same session for at least five complete pairs. Balance AB and BA order across pairs under matched conditions.
+6. Confirm each promising candidate end to end with fresh interleaved dev pairs. Apply the acceptance gate to the complaint metric.
+7. Promote B only if it qualifies. Otherwise restore A by undoing only the candidate, preserving unrelated edits.
+8. Log every outcome and update the checkpoint. Keep each accepted change independently reviewable. Commit only when authorized.
 
-Use [decision-log.md](references/decision-log.md) for the log format. Never stack untested changes.
+## Protect the comparison
 
-## Stop and move layers
+- Reject candidate edits to the harness, fixtures, scoring or guard tests. Repair defects separately, refresh A/A and rerun both sides including any affected cumulative scores.
+- Require matched work within the declared tolerance. Reject any real loss of completed work, increased errors or changed behavior, including on inputs outside existing tests. Compare representative boundary and failure cases against A.
+- Reject flag or configuration shortcuts unless the hypothesis explicitly targets a production-matched setting. Keep all other conditions fixed.
+- Save raw output to per-attempt files. Read only summary lines into context. On a crash, retain diagnostics and restore A before continuing.
 
-Stop climbing the current layer when one of these holds:
+## Decide what to keep
 
-- The metric reaches the ceiling.
-- Three candidates in a row are rejected after you pivot category once.
-- The budget is spent.
+Require green guards, intact work and no regression beyond the declared end-to-end, P95, P99, memory and error-rate limits. Mark missing evidence inconclusive. Collect enough requests per run to estimate the tails.
 
-Then move to the next layer: database, backend/API, frontend, CDN/edge, infrastructure, load. Re-run the A/A baseline after moving, because earlier layers change the noise floor. Skip a layer only when its profile shows it holds no meaningful share of the metric, and record why.
+- Compute median gain as the difference between A and B medians in the favorable direction divided by A's median. Require at least `max(3%, 2 ? noise_floor)` using the complaint metric's A/A noise. For zero baselines use the absolute gain floor and twice the absolute noise, whichever is larger.
+- Require two-sided Mann?Whitney `p < 0.05` for independent runs. For dependent matched observations use a paired randomization test at the same threshold. Choose the test and sample size before measuring. Use exact inference for small samples where applicable.
+- For a borderline result, run one larger, independently planned confirmation batch and decide on that batch alone. Never sample until significant. Treat per-attempt significance as provisional across repeated tries.
+- Prefer the smallest readable diff that retains most of the gain. Reject unjustified duplication or complexity. Allow a clean simplification as a separate neutral keep only when the measured uncertainty interval lies within the predefined neutral range and all guards pass. Claim no speedup.
 
-Correctness and simplicity outrank the number. Revert a win that changes output. Keep a simplification that holds the number.
+## Recover from a stall
+
+After three consecutive attempts without a keep, advance one rung per unsuccessful strategy. Skip unavailable options with a recorded reason.
+
+1. Re-profile the current best and refresh A/A.
+2. Pivot to another category of work in the profile.
+3. Test compatible, guard-clean near-misses together under one interaction hypothesis.
+4. Try one structural change, such as a different algorithm or data layout.
+5. Optionally explore from an earlier kept revision within authorized scope. Compare the resulting candidate against the reigning best before promotion.
+
+Reset the ladder after a measurable win. On exhaustion, re-rank remaining layers by profile share and refresh A/A when switching layers. Stop at the ceiling, the budget or exhaustion of all actionable layers. Reserve budget for final scoring.
 
 ## Score the holdout
 
-1. Run the frozen harness on the holdout inputs for the baseline revision.
-2. Run it on the final revision.
-3. Report a dev gain that does not reproduce on the holdout as overfit, not a win.
+1. Compare the original and current best on a fresh holdout slice every three keeps and on the reserved final slice at completion. Use the same interleaving, integrity and end-to-end checks.
+2. Flag a failed checkpoint and investigate on dev before further promotion. Treat any slice that informs tuning as dev thereafter.
+3. Report a dev gain that fails to reproduce as possible overfit. Withhold a verified win if fresh holdout evidence is missing or inconclusive.
 
 ## Related skills
 
@@ -104,8 +118,9 @@ Report:
 
 - the metric, ceiling, and workload per layer
 - the baseline, final value, and percent change on dev and holdout
-- the noise floor
-- attempts run, kept, and reverted per layer
+- noise floors, pair counts, tests, work, errors, P95/P99, memory and checkpoint results
+- each optimized operation?s measured share of end-to-end time and its estimated contribution (original share ? relative time saved for serial work), alongside the observed user gain
+- attempts per layer by status, separating neutral keeps from wins
 - each kept change on one line
 - the decision log path
 - layers skipped and why
