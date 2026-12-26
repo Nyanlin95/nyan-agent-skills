@@ -1,6 +1,6 @@
 ---
 name: local-git-gates
-description: Design, install, review, or improve repository-local Git hooks and verification gates, including their agreement with CI and self-hosted execution. Use for pre-commit/pre-push checks, changed-path or dependency-aware routing, exact-commit qualification, reproducible gate commands, hook or runner verification, and enforcement of recurring defects, path-scoped constraints, or performance budgets. Derive commands and policy from the target repository; keep one gate owner and distinguish working-tree feedback from publication proof.
+description: Design, install, review, or improve repository-local Git hooks and verification gates, including their agreement with CI and self-hosted execution. Use for pre-commit/pre-push checks, changed-path or dependency-aware routing, exact-commit qualification, reproducible gate commands, hook or runner verification, recurring-defect checks, path-scoped constraints, and performance budgets. Use also to speed up local checks and test suites while preserving coverage. Derive commands and policy from the target repository; keep one gate owner and distinguish working-tree feedback from publication proof.
 ---
 
 # Local Git Gates
@@ -80,7 +80,7 @@ Read [CI and self-hosted execution](references/ci-self-hosted.md) for persistent
 
 1. Resolve prerequisites in the target environment before starting selected checks.
 2. Bound commands and jobs with timeouts appropriate to their existing policy.
-3. Serialize checks that share a checkout, database, build output, port, or mutable artifact root.
+3. Serialize checks that can interfere through mutable state, including checkout writes, databases, build outputs, ports and artifact directories.
 4. Isolate independent lanes only through supported test fixtures and unique resources.
 5. Record the candidate revision, plan, selected-check status, exit code, and useful failure logs.
 6. Require every selected check to complete successfully before reporting qualification. For tree-identical promotions, follow the explicit provenance-checked reuse contract in [Publication qualification](references/publication-qualification.md); a new merge SHA alone need not repeat tree-dependent checks.
@@ -92,6 +92,12 @@ Distinguish regenerable fixtures from pinned original evidence. When a check req
 Use a checkout lock and fresh run-specific evidence directories when concurrent gates or persistent runners can mix results. Keep planning read-only. Do not count stale artifacts, pending checks, timeout, cancellation, or a previous successful run as this attempt's proof. Keep evidence proportional; do not add a reporting service for a small hook.
 
 Never bypass checks with `--no-verify`, `continue-on-error`, success fallbacks, or suppressed failures. Do not weaken coverage or increase budgets merely to obtain a passing result.
+
+## Speed up feedback without losing coverage
+
+Use [Gate performance](references/gate-performance.md) to diagnose slow checks, share static analysis, tune worker counts and isolate browser tests. Start with the measured bottleneck. Preserve the canonical plan, required assertions, failure behavior, retry policy and qualification boundaries. Allow independent checks to share immutable inputs.
+
+Compare the selected and executed case identities before and after each change. Prove that a real defect still fails and a repair passes. Report end-to-end time, resource costs, run conditions and any unverified lanes. Keep experimental timings separate from enforced performance budgets.
 
 ## Install without surprises
 
