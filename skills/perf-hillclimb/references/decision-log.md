@@ -7,7 +7,7 @@ Keep one `decision.tsv`, a short `progress.md` and sanitized run files together 
 | id | Unique sequence and stage (A/A, dev, checkpoint or final) |
 | commit | Candidate SHA or reproducible source snapshot ID for uncommitted work |
 | parent_best | Current best for attempts, original revision for holdout comparisons |
-| layer | Database, backend, frontend, edge, infra, load, CI or agent stage |
+| layer | Database, backend, frontend, edge, infra, load, CI or agent/async runtime stage |
 | category | Mechanism such as batching, caching or layout |
 | hypothesis | Expected effect and profile evidence |
 | change | Smallest description that identifies the edit |

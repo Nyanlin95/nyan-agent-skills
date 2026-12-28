@@ -8,6 +8,8 @@
 - Capture queue delay, claim, state transition, model and token counts, first-token latency, tool, attempt, backoff, cancellation, commit and outcome. Correlate logs by trace and span ID. Keep identifiers out of metric labels and raw prompts, payloads, credentials and approval tokens out of telemetry.
 - Inspect exported traces after filtering. Verify links and infrastructure spans survive. Compare enqueue and claim times against clock skew, separate pacing from generation and check work beyond cancellation. Distinguish sampled telemetry from durable audit records.
 
+Use the joined spans to [find the critical path](optimization-patterns.md#find-the-critical-path) before tuning.
+
 ## Cut over
 
 Check [W3C Trace Context](https://www.w3.org/TR/trace-context/) for propagation and [OpenTelemetry links](https://opentelemetry.io/docs/specs/otel/trace/api/) for causal relationships. Keep existing identifiers when they already meet interoperability and privacy needs. Consider migration only for a demonstrated gap.

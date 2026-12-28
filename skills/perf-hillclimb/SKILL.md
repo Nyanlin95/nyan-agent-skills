@@ -1,6 +1,6 @@
 ---
 name: perf-hillclimb
-description: Improve application, service, CI or agent performance against a sustained target using measured, reversible changes. Use for performance baselines and layer-by-layer optimization of latency, query time, Core Web Vitals, throughput, error rate, agent time to first visible output or cost per verified success. Route one-off fixes to implementation-quality and read-only reviews to cqt-review. Exclude capacity purchases.
+description: Improve application, service, CI, async runtime or agent performance against a sustained target using measured, reversible changes. Use for performance baselines and layer-by-layer optimization of latency, query time, Core Web Vitals, throughput, error rate, time to first token, agent time to first visible output, cost per turn or cost per verified success. Route one-off fixes to implementation-quality and read-only reviews to cqt-review. Exclude capacity purchases.
 ---
 
 # Perf Hill Climb
@@ -39,7 +39,9 @@ Use a default only when it matches the complaint metric and the user gives no ta
 
 Use the [layer guide](references/layers.md) for application and infrastructure bottlenecks. For agent turns, read [agent workflows](references/agent-workflows.md) before freezing the harness. Choose the affected stage from a trace. Set a workload-specific target and guard verified outcomes, cost and durable completion through every trial and holdout.
 
-Use [agent-systems-primitives](../agent-systems-primitives/SKILL.md) to identify the affected authority, budget and recovery checks. Keep the experiment loop here.
+For async, queued, streaming or agent paths in any layer, use the runtime owners below to define guards before timing. Freeze the promised completion boundary and task-quality criteria. Count accepted work through settlement, including late failures and outstanding obligations.
+
+Use [agent-systems-primitives](../agent-systems-primitives/SKILL.md) to identify the affected authority, budget and recovery checks. Use [distributed-systems-patterns](../distributed-systems-patterns/SKILL.md) for shared ownership, message ordering and overload behavior. Keep the experiment loop here.
 
 ## Build the harness
 
@@ -85,6 +87,7 @@ For overlapping stages, measure the critical path directly. Avoid summing concur
 
 ## Protect the comparison
 
+- Reject lost idempotency keys, weakened lease fencing or authority checks, early acknowledgement, bypassed backpressure, rate limits or retry budgets, and unrelated locks held across external waits. Exercise applicable guards in isolation with duplicate delivery, stale claims, cancellation and throttling. Block promotion if recovery is unverified.
 - Reject candidate edits to the harness, fixtures, scoring or guard tests. Repair defects separately, refresh A/A and rerun both sides including any affected cumulative scores.
 - Require matched work within the declared tolerance. Reject any real loss of completed work, errors beyond the declared limit or violated invariants, including on inputs outside existing tests. Compare representative boundary and failure cases against A.
 - Reject flag or configuration shortcuts unless the hypothesis explicitly targets a production-matched setting. Keep all other conditions fixed.
