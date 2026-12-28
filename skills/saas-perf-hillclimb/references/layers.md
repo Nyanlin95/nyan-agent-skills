@@ -28,6 +28,22 @@ Use the profile ranking from the main loop. Each layer lists metrics, profiling 
   6. Reduce payload size and serialization cost.
   7. Reuse HTTP and database connections.
 
+## Agent / Async Runtime
+
+Measure time to first token (TTFT) from ingress to the first user-visible token and end-to-end turn P50/P95/P99 through promised completion. Report non-streaming turns separately. Track completed turns per second, queue wait versus worker execution as shares of turn time, tool-call concurrency and latency, input/output tokens and cost per turn. Include retries and escalations. Report prompt-cache hits per eligible request, 429s per provider attempt and retry amplification as total attempts per logical call.
+
+Follow W3C trace context from ingress through queue wait, context assembly, model request to first token, decode, tool I/O and durable commit/outbox. Compare typical and slow turns using [critical-path profiling](../../agent-systems-primitives/references/optimization-patterns.md). Separate outbox delivery from enqueue and count overlapping spans only once.
+
+Try the cheapest applicable lever first.
+
+1. Skip deterministic model work while preserving validation and current authority.
+2. Reuse stable prompt prefixes within the permitted cache scope and revision.
+3. Trim bulky tool results while retaining decision evidence and uncertainty.
+4. Release scarce execution capacity during waits while preserving in-flight quota accounting.
+5. Batch non-urgent writes while preserving atomic intent, ordering and per-item recovery.
+6. Overlap independent reads within shared deadlines, rate limits and concurrency caps.
+7. Route routine turns to a cheaper model under the same quality and escalation checks.
+
 ## Frontend
 
 - Metrics: LCP, CLS, INP, JavaScript bytes, long tasks, time to interactive.

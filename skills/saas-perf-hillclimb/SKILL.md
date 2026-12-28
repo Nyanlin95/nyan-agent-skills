@@ -1,6 +1,6 @@
 ---
 name: saas-perf-hillclimb
-description: Improve the measured performance of a SaaS product one layer at a time with a statistically gated hill-climb loop across database, backend/API, frontend, CDN/edge, infrastructure, and load capacity. Use for sustained latency, Core Web Vitals, query time, throughput, or error-rate improvement against a target, performance baselines, and layer-by-layer optimization passes. Do not use for a one-off slowness fix without a sustained target, read-only performance audits, or capacity purchases; use implementation-quality for ordinary code changes and cqt-review for review-only work.
+description: Improve the measured performance of a SaaS product one layer at a time with a statistically gated hill-climb loop across database, backend/API, agent and async runtimes, frontend, CDN/edge, infrastructure, and load capacity. Use for sustained latency, time to first token, cost per turn, Core Web Vitals, query time, throughput, or error-rate improvement against a target, performance baselines, and layer-by-layer optimization passes. Do not use for a one-off slowness fix without a sustained target, read-only performance audits, or capacity purchases; use implementation-quality for ordinary code changes and cqt-review for review-only work.
 ---
 
 # SaaS Performance Hill Climb
@@ -19,6 +19,8 @@ Improve one metric at a time with measured, reversible changes. Work on one laye
 8. Set a budget in attempts or time.
 
 Ground each choice in a realistic workload: data size, tenant count, history depth, cache state, and concurrency. If no workload reproduces the complaint, fix the reproduction before climbing.
+
+For async, queued, streaming or agent paths in any layer, use the [runtime owners](#related-skills) to define guards before timing. Freeze the promised completion boundary and task-quality criteria. Count accepted work through settlement, including late failures and outstanding obligations.
 
 ## Default targets
 
@@ -75,6 +77,7 @@ Read [layers.md](references/layers.md) for per-layer metrics, profiling tools, a
 
 - Reject candidate edits to the harness, fixtures, scoring or guard tests. Repair defects separately, refresh A/A and rerun both sides including any affected cumulative scores.
 - Require matched work within the declared tolerance. Reject any real loss of completed work, increased errors or changed behavior, including on inputs outside existing tests. Compare representative boundary and failure cases against A.
+- Reject lost idempotency keys, weakened lease fencing or authority checks, early acknowledgement, bypassed backpressure, rate limits or retry budgets, and locks held across external waits. Exercise applicable guards in isolation with duplicate delivery, stale claims, cancellation and throttling. Block promotion if recovery is unverified.
 - Reject flag or configuration shortcuts unless the hypothesis explicitly targets a production-matched setting. Keep all other conditions fixed.
 - Save raw output to per-attempt files. Read only summary lines into context. On a crash, retain diagnostics and restore A before continuing.
 
@@ -107,6 +110,8 @@ Reset the ladder after a measurable win. On exhaustion, re-rank remaining layers
 
 ## Related skills
 
+- Use [agent-systems-primitives](../agent-systems-primitives/SKILL.md) for turn budgets, streaming, approval and durable completion.
+- Use [distributed-systems-patterns](../distributed-systems-patterns/SKILL.md) for shared ownership, message ordering and overload behavior.
 - Use [implementation-quality](../implementation-quality/SKILL.md) for the code inside each accepted change.
 - Use [frontend-system-principles](../frontend-system-principles/SKILL.md) for frontend state, caching, and loading behavior touched by frontend candidates.
 - Use [local-git-gates](../local-git-gates/SKILL.md) when adding a performance budget check to hooks or CI.

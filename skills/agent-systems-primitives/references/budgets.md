@@ -8,7 +8,7 @@ Compute usable time as the smaller of remaining turn and lease time minus a comm
 
 Choose tool tiers from measured tails. Start with short local reads, longer remote operations and durable handoff for work that cannot fit. Propagate cancellation through queries, streams and waits. Preserve evidence for any mutation that may already have crossed the boundary. Give separately accepted background work its own explicit deadline.
 
-For independent parallel calls with slow probability p, estimate the chance of at least one slow call as `1 - (1 - p)^n`. Check correlation before relying on this estimate. Hedge only safe reads with spare capacity, a measured tail threshold and loser cancellation.
+For independent parallel calls with slow probability p, estimate the chance of at least one slow call as `1 - (1 - p)^n`. Check correlation before relying on this estimate. Use [tail controls](optimization-patterns.md#control-the-tail) before adding speculative calls.
 
 ## Admit retries once
 

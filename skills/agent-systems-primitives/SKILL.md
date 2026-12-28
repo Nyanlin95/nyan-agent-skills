@@ -42,6 +42,8 @@ For a narrow problem go directly to its owner. Combine specialists only where th
 | Which states, approvals and playbook checks allow a mutation | [Lifecycle and commit gates](references/lifecycle.md) |
 | How to divide time, retry traffic and shared capacity | [Timeouts, retries and rate limits](references/budgets.md) |
 | How to follow a turn across services and delayed actions | [Tracing and rollout](references/tracing.md) |
+| How to reduce turn latency, contention or cost safely | [Optimization patterns](references/optimization-patterns.md) |
+| Whether to keep a performance change | [SaaS Performance Hill Climb](../saas-perf-hillclimb/SKILL.md) for a measured baseline, guarded comparison and holdout |
 | How to deduplicate effects, reconcile unknowns and order compensations | [External Effect Recovery](../external-effect-recovery/SKILL.md) |
 | How to check costly interleavings and obtain counterexamples | [State-Machine Verification](../dev-process-state-machine-verification/SKILL.md) |
 | How to reproduce a run exactly from recorded inputs | [Deterministic Core and Replay](../dev-process-deterministic-core-and-replay/SKILL.md) |
