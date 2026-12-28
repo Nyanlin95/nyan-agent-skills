@@ -263,10 +263,10 @@
       "keywords": ["code quality"]
     }
   },
-  "saas-perf-hillclimb": {
+  "perf-hillclimb": {
     "should_trigger": {
-      "prompt": "Get p95 search latency under 180 ms. Measure query time and end-to-end latency first, then test changes to one layer at a time and verify the gains on held-out traffic.",
-      "keywords": ["query time"]
+      "prompt": "Reduce agent time to first visible output below two seconds. Measure streaming overhead, test one change at a time and verify completion on held-out tasks.",
+      "keywords": ["agent time to first visible output"]
     },
     "should_not_trigger": {
       "instead": "cqt-review",

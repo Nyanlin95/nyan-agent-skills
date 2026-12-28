@@ -1,6 +1,6 @@
 ---
 name: dev-process-bot-playtesting-and-tuning
-description: Tune difficulty, thresholds, or other parameters with headless bots or recorded-input replays against target outcomes. Use for simulation-based tuning; use saas-perf-hillclimb for sustained SaaS performance optimization.
+description: Tune difficulty, thresholds, or other parameters with headless bots or recorded-input replays against target outcomes. Use for simulation-based tuning; use perf-hillclimb for sustained application or agent performance optimization.
 ---
 
 # Bot playtesting and tuning

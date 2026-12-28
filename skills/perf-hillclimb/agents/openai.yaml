@@ -1,0 +1,4 @@
+interface:
+  display_name: "Perf Hill Climb"
+  short_description: "Improve application and agent performance with measured trials"
+  default_prompt: "Use $perf-hillclimb to improve application or agent performance against a stated target, with an A/A noise baseline, one change per attempt, statistical acceptance, and a holdout score."

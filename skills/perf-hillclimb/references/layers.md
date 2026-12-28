@@ -5,7 +5,8 @@ Use the profile ranking from the main loop. Each layer lists metrics, profiling 
 ## Database
 
 - Metrics: query P95, queries per request, rows scanned per row returned, lock wait time, connection pool wait.
-- Profile: `EXPLAIN (ANALYZE, BUFFERS)`, `pg_stat_statements`, MySQL slow query log, ORM query logging, APM database spans.
+- Start with plain `EXPLAIN`. Reserve `EXPLAIN (ANALYZE, BUFFERS)` for isolated trials because it executes the statement. Rollback cannot undo external trigger effects or sequence advances.
+- Profile with `pg_stat_statements`, MySQL slow query log, ORM query logging, APM database spans.
 - Candidates:
   1. Remove queries whose results are unused.
   2. Fix N+1 patterns with joins or batched loads.
@@ -23,7 +24,7 @@ Use the profile ranking from the main loop. Each layer lists metrics, profiling 
   1. Remove unused work from the request path.
   2. Memoize repeated computation within a request.
   3. Run independent I/O concurrently.
-  4. Move slow side effects to background jobs.
+  4. Defer eligible effects only with durable handoff and recovery. Include completion in the guard.
   5. Add response caching with correct keys and TTLs.
   6. Reduce payload size and serialization cost.
   7. Reuse HTTP and database connections.
@@ -71,7 +72,7 @@ Use the profile ranking from the main loop. Each layer lists metrics, profiling 
 
 ## Monitoring
 
-After the climb, keep the gains visible:
+Within authorized monitoring scope, keep the gains visible:
 
 1. Add dashboards for each climbed metric.
 2. Add alerts at the ceiling.

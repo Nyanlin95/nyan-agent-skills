@@ -16,7 +16,7 @@ Use these sibling-relative links in this repository or when the linked skills ar
 | --- | --- | --- |
 | Runnable foundations, code changes, ownership correction | [implementation-quality](../../implementation-quality/SKILL.md) | Keep ordinary implementation here; avoid loading it for a trivial mechanical edit. |
 | Frontend state, navigation, caching, loading and recovery | [frontend-system-principles](../../frontend-system-principles/SKILL.md) | Add for interactive system boundaries rather than every CSS edit. |
-| Sustained measured performance improvement | [saas-perf-hillclimb](../../saas-perf-hillclimb/SKILL.md) | Require a target and empirical comparison; keep one-off fixes with implementation. |
+| Sustained application, CI or agent performance improvement | [perf-hillclimb](../../perf-hillclimb/SKILL.md) | Require a target and empirical comparison; keep one-off fixes with implementation. |
 | Benchmark-driven Git experiment loop | [autoresearch](../../autoresearch/SKILL.md) | Select for a user-authorized loop with automatic keep or rollback, durable experiment history, or review branches. |
 | Code, migration, correctness and ownership review | [cqt-review](../../cqt-review/SKILL.md) | Keep the review read-only. |
 | Discover and compare structural improvements | [architecture-candidate-finder](../../architecture-candidate-finder/SKILL.md) | Return evidence and options before implementing a redesign. |
@@ -41,7 +41,7 @@ Use these sibling-relative links in this repository or when the linked skills ar
 | Recover uncertain external mutations or design compensation | [external-effect-recovery](../../external-effect-recovery/SKILL.md) | Route directly for effect recovery even outside an agent runtime. |
 | Interleaved state, timers and recovery counterexamples | [dev-process-state-machine-verification](../../dev-process-state-machine-verification/SKILL.md) | Bound the subsystem; avoid requiring formal modeling for ordinary work. |
 | Exact recorded-input reproduction | [dev-process-deterministic-core-and-replay](../../dev-process-deterministic-core-and-replay/SKILL.md) | Keep effects isolated and compatibility explicit. |
-| Simulation-based parameter or difficulty tuning | [dev-process-bot-playtesting-and-tuning](../../dev-process-bot-playtesting-and-tuning/SKILL.md) | Use held-out inputs; keep SaaS optimization with hillclimb. |
+| Simulation-based parameter or difficulty tuning | [dev-process-bot-playtesting-and-tuning](../../dev-process-bot-playtesting-and-tuning/SKILL.md) | Use held-out inputs; route runtime performance targets to perf-hillclimb. |
 | Broad simulated usability testing | [user-testing-playbook](../../user-testing-playbook/SKILL.md) | Let it own the testing workflow; label simulated evidence honestly. |
 | Select simulated users and behavioral goals | [user-testing-personas](../../user-testing-personas/SKILL.md) | Route directly for persona-only requests. |
 | Build a persona/situation/environment matrix | [user-testing-scenarios](../../user-testing-scenarios/SKILL.md) | Keep scenarios tied to audience goals and risk. |
@@ -81,7 +81,8 @@ Adapt these examples instead of prescribing pipelines:
 - Build or repair an app journey: use implementation guidance, add frontend guidance for state boundaries, and use the required visual pair for UI work.
 - Refine a Wonder screen: use the library Wonder workflow, provider adapter, and required visual pair; select any additional motion guidance by task.
 - Investigate a watcher or webhook: start with read-only provider evidence; add webhook testing or replay for the unresolved delivery boundary; implement only within the authorized scope.
-- Improve CI or application performance: use hillclimb for a sustained measured target and local Git gates when enforcement changes; retain the project's qualification owner.
+- Improve agent turn latency, throughput or cost per verified success against a target with perf-hillclimb. Use agent-systems-primitives for the affected lifecycle and recovery boundaries. Keep architecture-only questions with the runtime owner.
+- Improve CI or application performance: use perf-hillclimb for a sustained measured target and local Git gates when enforcement changes; retain the project's qualification owner.
 - Test a product from user perspectives: route broad work through the testing playbook, or select the specific testing owner for a bounded request; send bug fixes to implementation and retest the original failure.
 
 Keep simulated usability, visual approval, deterministic checks, provider delivery, release qualification and production readiness as separate claims. Report only the claims supported by the evidence actually collected.

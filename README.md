@@ -16,7 +16,7 @@ sent the same message twice.
 | Design an agent that uses tools and waits for approvals | [Agent Systems Primitives](#design-a-reliable-agent-turn) |
 | Check a rendered interface across screen sizes | [Visual review](#review-a-rendered-interface) |
 | Test a product with simulated users | [User Testing Playbook](#test-a-product-as-its-users) |
-| Measure whether a performance change helped | [SaaS Performance Hillclimb](skills/saas-perf-hillclimb/SKILL.md) |
+| Measure whether a performance change helped | [Perf Hill Climb](skills/perf-hillclimb/SKILL.md) |
 | Align local Git checks with CI | [Local Git Gates](skills/local-git-gates/SKILL.md) |
 
 ## Use a skill
@@ -68,7 +68,7 @@ explains which skill handles each part.
 | [nyan-editorial](skills/nyan-editorial/) | Develop ideas and draft or review source-grounded campaign, social, article, and learning content while preserving author judgment and project voice. |
 | [nyan-ui-visual-review](skills/nyan-ui-visual-review/) | Distill or scaffold visual foundations and critique compositions across media, including agent interfaces, using binding grid contracts, measured audits, rendered evidence, and verified optical exceptions. |
 | [omelet-orchestrator](skills/omelet-orchestrator/) | Orchestrate grounded work through a thin skill router, with required Stageshow and Nyan visual guidance for all UI and visual work. |
-| [saas-perf-hillclimb](skills/saas-perf-hillclimb/) | Improve SaaS performance one layer at a time with a measured, statistically gated hill-climb loop and a holdout check. |
+| [perf-hillclimb](skills/perf-hillclimb/) | Improve application and agent performance one measured change at a time with statistical checks and a fresh holdout. |
 | [simplified-technical-writing](skills/simplified-technical-writing/) | Rewrite technical prose in strict or STE-flavored Simplified Technical English. |
 | [ui-copy-review](skills/ui-copy-review/) | Review interface copy and recovery language with compact quick findings or a full state and accessibility review. |
 | [user-testing-chaos-and-random-input](skills/user-testing-chaos-and-random-input/) | Run seeded random and careless input so a crash, lost state, or broken layout can be replayed. |

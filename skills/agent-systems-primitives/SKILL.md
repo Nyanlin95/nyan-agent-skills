@@ -32,6 +32,7 @@ For a narrow problem go directly to its owner. Combine specialists only where th
 
 | Decision | Owner |
 | --- | --- |
+| Sustained turn latency, throughput or cost improvement against a measured target | [Perf Hill Climb](../perf-hillclimb/SKILL.md) |
 | Shared state, concurrency, replication and capacity | [Distributed Systems Patterns](../distributed-systems-patterns/SKILL.md) |
 | Planning, model selection and loop termination | [Agent Runtime Architecture](../agent-runtime-architecture/SKILL.md) |
 | Retrieval, compaction and memory lifetime | [Agent Context and Memory](../agent-context-and-memory/SKILL.md) |
