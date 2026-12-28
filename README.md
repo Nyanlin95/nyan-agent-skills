@@ -1,46 +1,43 @@
 # Nyan Agent Skills
 
-Nyan Agent Skills is a library of independent skills for coding agents. Each
-skill has one clear job and lives under `skills/`.
+Reusable skills for coding agents. Pick a skill for a specific task, such as
+reviewing a migration, testing a checkout flow, or finding out why a worker
+sent the same message twice.
 
-The library covers project starts, implementation, frontend behavior, visual
-foundations, code and design review, Git gates, prototypes, technical writing,
-bounded OpenCode handoffs, a scoped Wonder design workflow, agent runtimes,
-external effect recovery, distributed systems, focused simulation, replay,
-state-machine verification, and user-testing skills for simulated sessions,
-chaos input, and findings.
+[Browse all skills](#skills) · [Example prompts](#common-requests) · [Contribute](#add-or-update-a-skill) · [MIT License](LICENSE)
 
-The project uses the [MIT License](LICENSE).
+## Choose a starting point
 
-See the [architecture and ownership map](docs/architecture.md) for where to make changes and how they are checked.
-
-## Scope
-
-Add a general, reusable skill when it has a distinct job and an existing skill
-cannot cover it with a focused change. Search the catalog for an owner first.
-Resolve overlap by sharpening each skill's trigger or extending the existing
-owner. Give new skills general names that describe their job.
-
-Keep project-specific rules in that project's `AGENTS.md` or `.agents/skills/`.
-Use the library's `skills/<skill-name>/` folders as the source for edits. Treat
-installed copies as destinations for explicitly authorized synchronization.
+| What you want to do | Start with |
+| --- | --- |
+| Turn an idea into a working first version | [Omelet Orchestrator](skills/omelet-orchestrator/SKILL.md) |
+| Review a change for correctness and recovery | [CQT Review](skills/cqt-review/SKILL.md) |
+| Decide whether a structural change is worth making | [Architecture Candidate Finder](skills/architecture-candidate-finder/SKILL.md) |
+| Design an agent that uses tools and waits for approvals | [Agent Systems Primitives](#design-a-reliable-agent-turn) |
+| Check a rendered interface across screen sizes | [Visual review](#review-a-rendered-interface) |
+| Test a product with simulated users | [User Testing Playbook](#test-a-product-as-its-users) |
+| Measure whether a performance change helped | [SaaS Performance Hillclimb](skills/saas-perf-hillclimb/SKILL.md) |
+| Align local Git checks with CI | [Local Git Gates](skills/local-git-gates/SKILL.md) |
 
 ## Use a skill
 
-Give the agent the outcome, scope, limits, and relevant evidence. The agent can
-select a matching skill from the request. You can also select one directly.
+Open a skill's `SKILL.md` to see when it applies and what evidence it uses.
+To install one manually, copy its complete folder from [skills/](skills/)
+into a skill directory your agent loads, such as `~/.agents/skills/` or
+`$CODEX_HOME/skills/`. Keep the folder name and bundled resources together.
+Install any linked specialists you plan to use alongside it.
+
+Once the skill is available, name it with `$` or describe the job. Give the
+agent a concrete outcome, the relevant files or evidence, and any limits.
 
 ```text
-Use $nyan-ui-visual-review to review this dashboard at desktop and mobile widths.
+Use $cqt-review to review the retry logic in this branch.
+Trace what happens if the provider accepts a message and the worker crashes
+before saving the receipt. Show the evidence and leave the code unchanged.
 ```
 
-For a useful result:
-
-1. State the required outcome.
-2. Name the files, routes, or systems in scope.
-3. State the behavior that must not change.
-4. Provide the relevant code, diff, plan, logs, or rendered evidence.
-5. Review the evidence before you authorize a broad change or publication.
+For work that spans several skills, [Omelet's routing guide](skills/omelet-orchestrator/references/skill-routing.md)
+explains which skill handles each part.
 
 ## Skills
 
@@ -215,17 +212,27 @@ Use $wonder-design-workflow to update this Wonder design and verify each request
 
 ### Design a reliable agent turn
 
-Start with [Agent Systems Primitives](skills/agent-systems-primitives/SKILL.md)
-for the whole turn. Its routing table links to focused skills for distributed
-systems, runtime loops, context, tools, coordination, evaluation, recovery,
-verification and replay. Select a specialist directly for a narrow question.
-Use the patterns to compare options, including keeping the existing design.
+Use [Agent Systems Primitives](skills/agent-systems-primitives/SKILL.md) to
+follow a request from arrival through the model, tools, and final outcome.
+For a narrower question, go directly to the relevant specialist.
+
+| Question | Skill |
+| --- | --- |
+| Would fixed steps work as well as a planning loop? | [Agent Runtime Architecture](skills/agent-runtime-architecture/SKILL.md) |
+| Why did a correction disappear after compaction? | [Agent Context and Memory](skills/agent-context-and-memory/SKILL.md) |
+| Which tool arguments can the model choose? | [Agent Tool Execution](skills/agent-tool-execution/SKILL.md) |
+| Would parallel specialists improve coverage enough to justify the cost? | [Multi-Agent Coordination](skills/multi-agent-coordination/SKILL.md) |
+| Can two workers claim the same reservation? | [Distributed Systems Patterns](skills/distributed-systems-patterns/SKILL.md) |
+| What can we do when a send times out and delivery is uncertain? | [External Effect Recovery](skills/external-effect-recovery/SKILL.md) |
+| Can a late approval authorize a changed proposal? | [State-Machine Verification](skills/dev-process-state-machine-verification/SKILL.md) |
+| Where does a recorded run first diverge? | [Deterministic Core and Replay](skills/dev-process-deterministic-core-and-replay/SKILL.md) |
+| Which workflow succeeds more often at the same cost? | [Agent Evaluation and Observability](skills/agent-evaluation-and-observability/SKILL.md) |
 
 ```text
-Use $agent-systems-primitives to design a worker that pauses for approval and resumes after a restart.
-Use $agent-context-and-memory to explain why a correction disappears after compaction.
-Use $agent-evaluation-and-observability to compare success and cost on the same cases.
-Use $external-effect-recovery to handle a message timeout when the provider offers no lookup.
+Use $agent-systems-primitives to trace a job that waits for approval.
+What happens if the worker restarts and the proposal changes before approval?
+Check whether the current guards cover that case. Recommend a change only
+if you can show a gap. Keep this analysis read-only.
 ```
 
 ### Add focused development checks
@@ -259,7 +266,20 @@ Combine skills only when their distinct jobs help the task. Use `implementation-
 
 Do not let a review skill silently become the implementation owner.
 
+## Scope
+
+Add a general, reusable skill when it has a distinct job and an existing skill
+cannot cover it with a focused change. Search the catalog for an owner first.
+Resolve overlap by sharpening each skill's trigger or extending the existing
+owner. Give new skills general names that describe their job.
+
+Keep project-specific rules in that project's `AGENTS.md` or `.agents/skills/`.
+Use the library's `skills/<skill-name>/` folders as the source for edits. Treat
+installed copies as destinations for explicitly authorized synchronization.
+
 ## Repository rules
+
+See the [architecture and ownership map](docs/architecture.md) for repository entry points.
 
 - Keep each skill independent.
 - Keep one canonical owner for each rule.
@@ -309,6 +329,7 @@ Match the trial to the skill's actual job:
 | Skill family | Useful behavioral checks |
 | :--- | :--- |
 | Review and architecture | Reproduce a concrete counterexample, compare a small correction with a structural change, and preserve reviewed source. |
+| Agent systems | Simulate a lost receipt or late approval. Check the durable outcome and count external calls with an isolated adapter. |
 | Frontend, visual, and prototype | Exercise browser interactions and recovery, inspect renders and geometry, and verify artifact containment. |
 | Copy, technical writing, and editorial | Preserve facts, commands, warnings, and the editable owner while removing unsupported claims or redundant language. |
 | Orchestration and delegation | Preserve scope and unrelated edits, enforce bounded commands and lifecycle results, and distinguish fallback from delegated completion. |
