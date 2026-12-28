@@ -5,9 +5,10 @@ skill has one clear job and lives under `skills/`.
 
 The library covers project starts, implementation, frontend behavior, visual
 foundations, code and design review, Git gates, prototypes, technical writing,
-bounded OpenCode handoffs, a scoped Wonder design workflow, focused
-simulation, replay, and state-machine verification skills, and user-testing
-skills for simulated sessions, chaos input, and findings.
+bounded OpenCode handoffs, a scoped Wonder design workflow, agent runtimes,
+external effect recovery, distributed systems, focused simulation, replay,
+state-machine verification, and user-testing skills for simulated sessions,
+chaos input, and findings.
 
 The project uses the [MIT License](LICENSE).
 
@@ -47,6 +48,11 @@ For a useful result:
 | Skill | Purpose |
 | :--- | :--- |
 | [adversarial-review](skills/adversarial-review/) | Challenge material claims with bounded counterexamples, including exact authority, effect recovery, and evidence integrity. |
+| [agent-context-and-memory](skills/agent-context-and-memory/) | Select, compress and refresh evidence across model turns. |
+| [agent-evaluation-and-observability](skills/agent-evaluation-and-observability/) | Measure agent outcomes, trajectory quality, reliability and cost. |
+| [agent-runtime-architecture](skills/agent-runtime-architecture/) | Choose model loops, planning, routing and stopping rules. |
+| [agent-systems-primitives](skills/agent-systems-primitives/) | Design reliable agent turns across queues, workers, tools and approvals. |
+| [agent-tool-execution](skills/agent-tool-execution/) | Design clear tool contracts and scoped execution for model actions. |
 | [architecture-candidate-finder](skills/architecture-candidate-finder/) | Find and explain evidence-backed candidates for improving design patterns, module boundaries, and architecture decisions. |
 | [autoresearch](skills/autoresearch/) | Run benchmark-guided experiments with automatic Git verdicts and durable learnings. |
 | [build-html-prototype](skills/build-html-prototype/) | Build document, interface, or visual HTML prototypes inside one disposable folder. |
@@ -55,10 +61,13 @@ For a useful result:
 | [dev-process-bot-playtesting-and-tuning](skills/dev-process-bot-playtesting-and-tuning/) | Tune difficulty, thresholds, or other settings with automated bots or replays aimed at a target outcome. |
 | [dev-process-deterministic-core-and-replay](skills/dev-process-deterministic-core-and-replay/) | Implement recorded-input replay with explicit compatibility, isolated effects, and divergence checks. |
 | [dev-process-state-machine-verification](skills/dev-process-state-machine-verification/) | Check stateful event flows for counterexamples with explicit model bounds and implementation regressions. |
+| [distributed-systems-patterns](skills/distributed-systems-patterns/) | Choose consistency, coordination and capacity patterns for shared services. |
+| [external-effect-recovery](skills/external-effect-recovery/) | Reconcile ambiguous delivery and recover multi-step mutations safely. |
 | [frontend-system-principles](skills/frontend-system-principles/) | Build frontend journeys with scoped state, draft and replay recovery, consistent caching, and measured performance. |
 | [handoff-to-opencode](skills/handoff-to-opencode/) | Route limited, non-sensitive implementation work to a current free OpenCode model based on task needs within explicit paths. |
 | [implementation-quality](skills/implementation-quality/) | Start runnable projects and implement clear owners, complete journeys, generated assets, durable commands, and explicit failure recovery. |
 | [local-git-gates](skills/local-git-gates/) | Design or verify thin Git hooks and one canonical gate with dependency-aware routing, exact-commit qualification, CI/self-hosted agreement, regression rules, and performance budgets. |
+| [multi-agent-coordination](skills/multi-agent-coordination/) | Compare single-agent execution with delegation, handoffs and fan-in. |
 | [nyan-editorial](skills/nyan-editorial/) | Develop ideas and draft or review source-grounded campaign, social, article, and learning content while preserving author judgment and project voice. |
 | [nyan-ui-visual-review](skills/nyan-ui-visual-review/) | Distill or scaffold visual foundations and critique compositions across media, including agent interfaces, using binding grid contracts, measured audits, rendered evidence, and verified optical exceptions. |
 | [omelet-orchestrator](skills/omelet-orchestrator/) | Orchestrate grounded work through a thin skill router, with required Stageshow and Nyan visual guidance for all UI and visual work. |
@@ -202,6 +211,21 @@ publishing and scheduling require separate authority.
 
 ```text
 Use $wonder-design-workflow to update this Wonder design and verify each requested state.
+```
+
+### Design a reliable agent turn
+
+Start with [Agent Systems Primitives](skills/agent-systems-primitives/SKILL.md)
+for the whole turn. Its routing table links to focused skills for distributed
+systems, runtime loops, context, tools, coordination, evaluation, recovery,
+verification and replay. Select a specialist directly for a narrow question.
+Use the patterns to compare options, including keeping the existing design.
+
+```text
+Use $agent-systems-primitives to design a worker that pauses for approval and resumes after a restart.
+Use $agent-context-and-memory to explain why a correction disappears after compaction.
+Use $agent-evaluation-and-observability to compare success and cost on the same cases.
+Use $external-effect-recovery to handle a message timeout when the provider offers no lookup.
 ```
 
 ### Add focused development checks

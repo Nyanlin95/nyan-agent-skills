@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Runtime Architecture"
+  short_description: "Choose model loops, planning, routing and stopping rules"
+  default_prompt: "Use $agent-runtime-architecture to compare a fixed workflow with a bounded planning loop for this task."

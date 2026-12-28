@@ -1,0 +1,4 @@
+interface:
+  display_name: "External Effect Recovery"
+  short_description: "Reconcile ambiguous delivery and recover multi-step mutations safely"
+  default_prompt: "Use $external-effect-recovery to design recovery for a send that timed out before the receipt was saved, including operator decisions and crash tests."

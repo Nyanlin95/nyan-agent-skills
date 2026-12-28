@@ -10,6 +10,61 @@
       "keywords": ["code quality"]
     }
   },
+  "agent-context-and-memory": {
+    "should_trigger": {
+      "prompt": "Compare conversation compaction with retrieving the original fact.",
+      "keywords": ["conversation compaction"]
+    },
+    "should_not_trigger": {
+      "instead": "agent-tool-execution",
+      "prompt": "The search tool floods the context. Design model-facing tool contracts with field selection and pagination.",
+      "keywords": ["model-facing tool contracts"]
+    }
+  },
+  "agent-evaluation-and-observability": {
+    "should_trigger": {
+      "prompt": "Design trajectory grading for a booking assistant with several valid paths.",
+      "keywords": ["trajectory grading"]
+    },
+    "should_not_trigger": {
+      "instead": "multi-agent-coordination",
+      "prompt": "Evaluations show duplicate specialist work. Compare supervisor topology with explicit ownership transfer.",
+      "keywords": ["supervisor topology"]
+    }
+  },
+  "agent-runtime-architecture": {
+    "should_trigger": {
+      "prompt": "Choose an agent control loop for a research task with uncertain steps.",
+      "keywords": ["agent control loop"]
+    },
+    "should_not_trigger": {
+      "instead": "agent-evaluation-and-observability",
+      "prompt": "Our planner takes several valid routes. Design trajectory grading that accepts each correct outcome.",
+      "keywords": ["trajectory grading"]
+    }
+  },
+  "agent-systems-primitives": {
+    "should_trigger": {
+      "prompt": "Design an agent runtime that releases workers during approval and resumes within shared provider quotas.",
+      "keywords": ["agent runtime", "shared provider quotas"]
+    },
+    "should_not_trigger": {
+      "instead": "external-effect-recovery",
+      "prompt": "Handle ambiguous delivery after the notification provider accepted a send but our worker lost the receipt.",
+      "keywords": ["ambiguous delivery", "provider"]
+    }
+  },
+  "agent-tool-execution": {
+    "should_trigger": {
+      "prompt": "Design model-facing tool contracts for previewing and applying edits.",
+      "keywords": ["model-facing tool contracts"]
+    },
+    "should_not_trigger": {
+      "instead": "agent-context-and-memory",
+      "prompt": "The tool returned the correct record. Diagnose why conversation compaction removed it before the final answer.",
+      "keywords": ["conversation compaction"]
+    }
+  },
   "architecture-candidate-finder": {
     "should_trigger": {
       "prompt": "Our billing jobs break whenever we change the invoice model. Look at the module boundaries and tell me which structural changes are worth exploring first.",
@@ -98,6 +153,28 @@
       "keywords": ["deterministic", "replay"]
     }
   },
+  "distributed-systems-patterns": {
+    "should_trigger": {
+      "prompt": "Choose concurrency control for bookings that span two records.",
+      "keywords": ["concurrency control"]
+    },
+    "should_not_trigger": {
+      "instead": "agent-runtime-architecture",
+      "prompt": "The queue already serializes jobs. Choose an agent control loop for deciding which task to request next.",
+      "keywords": ["agent control loop"]
+    }
+  },
+  "external-effect-recovery": {
+    "should_trigger": {
+      "prompt": "Design saga compensation when the capture request timed out and we still hold inventory.",
+      "keywords": ["saga compensation"]
+    },
+    "should_not_trigger": {
+      "instead": "agent-systems-primitives",
+      "prompt": "Set streaming deadlines and worker leases for a long model turn.",
+      "keywords": ["streaming deadlines", "worker leases"]
+    }
+  },
   "frontend-system-principles": {
     "should_trigger": {
       "prompt": "Keep the checkout draft after Back or reload. Fix the cache consistency issue that makes the payment step show old shipping details.",
@@ -140,6 +217,17 @@
       "instead": "cqt-review",
       "prompt": "Review this migration PR for code quality. Can the migration be retried or rolled back after a partial write? Point me to any issues in the diff.",
       "keywords": ["code quality"]
+    }
+  },
+  "multi-agent-coordination": {
+    "should_trigger": {
+      "prompt": "Compare supervisor topology with a single model for independent research tasks.",
+      "keywords": ["supervisor topology"]
+    },
+    "should_not_trigger": {
+      "instead": "distributed-systems-patterns",
+      "prompt": "Two specialist workers reserve the same slot. Choose concurrency control for the shared booking record.",
+      "keywords": ["concurrency control"]
     }
   },
   "nyan-editorial": {

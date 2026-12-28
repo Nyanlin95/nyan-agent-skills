@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Tool Execution"
+  short_description: "Design clear tool contracts and scoped execution for model actions"
+  default_prompt: "Use $agent-tool-execution to design a tool contract and test invalid input, denied execution and ambiguous results."

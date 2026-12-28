@@ -5,11 +5,13 @@ description: Implement deterministic core logic and recorded-input replay for re
 
 # Deterministic core and replay
 
+Choose among [decision replay, workflow recovery and fresh evaluation](references/history.md). Keep a design request advisory. Recommend recording or migration only when it answers a demonstrated reproduction need.
+
 1. Define the replay boundary and the state and outputs that must match.
 2. Isolate external effects and inject time, randomness, and nondeterministic results.
 3. Record the initial state, ordered inputs, seed, configuration, and compatible code or schema version needed for reconstruction.
 4. Replay through the same core and report the first divergent state or output.
-5. Retain a regression recording for the demonstrated failure.
+5. Retain a minimal regression recording only within authorized scope and retention rules.
 
 Preserve event ordering and clock semantics; distinguish domain timestamps from elapsed processing time. Define floating-point and runtime compatibility limits before promising exact replay. Reject incomplete or incompatible recordings explicitly, and verify a valid replay plus a missing-input or version-mismatch failure. Keep recordings minimal and sanitized; replay external effects through isolated substitutes.
 

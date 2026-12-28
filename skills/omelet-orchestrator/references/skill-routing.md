@@ -31,6 +31,14 @@ Use these sibling-relative links in this repository or when the linked skills ar
 | Source-grounded editorial ideas, drafts and review | [nyan-editorial](../../nyan-editorial/SKILL.md) | Preserve the draft owner, voice and verified facts. |
 | Plain technical prose or controlled-language rewrite | [simplified-technical-writing](../../simplified-technical-writing/SKILL.md) | Apply its requested language mode to prose rather than code. |
 | Bounded non-sensitive OpenCode implementation | [handoff-to-opencode](../../handoff-to-opencode/SKILL.md) | Leave live model eligibility and wrapper recovery with this skill. |
+| Design or implement durable agent turns, worker budgets, approval gates and traces | [agent-systems-primitives](../../agent-systems-primitives/SKILL.md) | Follow the affected runtime path and select focused owners only as needed. |
+| Choose consistency, coordination and capacity patterns for shared services | [distributed-systems-patterns](../../distributed-systems-patterns/SKILL.md) | Use for shared service guarantees, including non-agent systems. |
+| Choose model loops, planning, routing and stopping rules | [agent-runtime-architecture](../../agent-runtime-architecture/SKILL.md) | Select for the inner decision loop. |
+| Select, compress and refresh evidence across model turns | [agent-context-and-memory](../../agent-context-and-memory/SKILL.md) | Keep governed state and retrieved evidence distinct. |
+| Design clear tool contracts and scoped execution for model actions | [agent-tool-execution](../../agent-tool-execution/SKILL.md) | Focus on the callable surface and dispatch boundary. |
+| Compare single-agent execution with delegation, handoffs and fan-in | [multi-agent-coordination](../../multi-agent-coordination/SKILL.md) | Design product behavior without launching session delegates. |
+| Measure agent outcomes, trajectory quality, reliability and cost | [agent-evaluation-and-observability](../../agent-evaluation-and-observability/SKILL.md) | Use for empirical quality comparisons and diagnosis. |
+| Recover uncertain external mutations or design compensation | [external-effect-recovery](../../external-effect-recovery/SKILL.md) | Route directly for effect recovery even outside an agent runtime. |
 | Interleaved state, timers and recovery counterexamples | [dev-process-state-machine-verification](../../dev-process-state-machine-verification/SKILL.md) | Bound the subsystem; avoid requiring formal modeling for ordinary work. |
 | Exact recorded-input reproduction | [dev-process-deterministic-core-and-replay](../../dev-process-deterministic-core-and-replay/SKILL.md) | Keep effects isolated and compatibility explicit. |
 | Simulation-based parameter or difficulty tuning | [dev-process-bot-playtesting-and-tuning](../../dev-process-bot-playtesting-and-tuning/SKILL.md) | Use held-out inputs; keep SaaS optimization with hillclimb. |

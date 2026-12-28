@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Evaluation and Observability"
+  short_description: "Measure agent outcomes, trajectory quality, reliability and cost"
+  default_prompt: "Use $agent-evaluation-and-observability to compare two model workflows using outcome checks, repeated trials and trace evidence."

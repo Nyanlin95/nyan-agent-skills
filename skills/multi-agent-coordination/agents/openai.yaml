@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-Agent Coordination"
+  short_description: "Compare single-agent execution with delegation, handoffs and fan-in"
+  default_prompt: "Use $multi-agent-coordination to decide whether parallel specialists improve this workflow and how to resolve conflicts."

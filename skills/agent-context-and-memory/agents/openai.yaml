@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Context and Memory"
+  short_description: "Select, compress and refresh evidence across model turns"
+  default_prompt: "Use $agent-context-and-memory to decide what to retrieve, summarize, remember or forget across sessions."

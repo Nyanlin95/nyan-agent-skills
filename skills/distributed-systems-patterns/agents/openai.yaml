@@ -1,0 +1,4 @@
+interface:
+  display_name: "Distributed Systems Patterns"
+  short_description: "Choose consistency, coordination and capacity patterns for shared services"
+  default_prompt: "Use $distributed-systems-patterns to compare a conditional update with stronger coordination for concurrent reservations."

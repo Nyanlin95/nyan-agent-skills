@@ -5,12 +5,14 @@ description: Model stateful modes, timers, and interleaved events to find counte
 
 # State-machine verification
 
+Use [interleaving examples](references/interleavings.md) to select a proportionate check. Keep a verification request read-only in the project unless edits are authorized. Report a counterexample without prescribing a fix when reachability or requirements remain uncertain.
+
 1. Map the subsystem's authoritative state, events, effects, and code owners.
 2. Define safety invariants and liveness obligations with explicit environment and fairness assumptions.
 3. Choose a state table with property tests or a TLA+ model according to the ordering risk.
 4. Run the checker over documented bounds and configurations.
-5. Trace each counterexample to the requirement, model, or implementation that is wrong.
-6. Add a real-code regression for each confirmed implementation defect.
+5. Trace each counterexample to the relevant assumption, model step or implementation boundary.
+6. Describe a regression case for a confirmed defect, adding it only within authorized implementation scope.
 
 Model shared events and interactions when separately correct subsystems can fail together. Include relevant interruption, timeout, stale-event, and recovery paths; do not invent states or force every flow into terminal completion. Inspect deadlocks and vacuous properties as well as reported violations.
 
