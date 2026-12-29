@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Boundaries and Git Gates"
+  short_description: "Fix import cycles and measure their effect on test selection"
+  default_prompt: "Use $dev-process-dependency-boundaries-and-git-gates to fix import cycles and measure their effect on test selection."

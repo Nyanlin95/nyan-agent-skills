@@ -1,0 +1,4 @@
+interface:
+  display_name: "Everything as Code"
+  short_description: "Generate and verify assets from reviewable text sources"
+  default_prompt: "Use $dev-process-everything-as-code to generate and verify assets from reviewable text sources."

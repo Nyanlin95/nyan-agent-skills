@@ -17,6 +17,9 @@ sent the same message twice.
 | Check a rendered interface across screen sizes | [Visual review](#review-a-rendered-interface) |
 | Test a product with simulated users | [User Testing Playbook](#test-a-product-as-its-users) |
 | Measure whether a performance change helped | [Perf Hill Climb](skills/perf-hillclimb/SKILL.md) |
+| Choose a check for a recurring failure | [Dev Process Playbook](#add-focused-development-checks) |
+| Model a business decision with domain experts | [Domain-driven design](#model-a-business-decision) |
+| Evaluate a repository or teach agents a design practice | [Agent guidance](#improve-agent-guidance) |
 | Align local Git checks with CI | [Local Git Gates](skills/local-git-gates/SKILL.md) |
 
 ## Use a skill
@@ -47,6 +50,7 @@ explains which skill handles each part.
 | [adversarial-review](skills/adversarial-review/) | Challenge material claims with bounded counterexamples, including exact authority, effect recovery, and evidence integrity. |
 | [agent-context-and-memory](skills/agent-context-and-memory/) | Select, compress and refresh evidence across model turns. |
 | [agent-evaluation-and-observability](skills/agent-evaluation-and-observability/) | Measure agent outcomes, trajectory quality, reliability and cost. |
+| [agent-friendly-repo-eval](skills/agent-friendly-repo-eval/) | Score repository readiness for coding agents with cited evidence. |
 | [agent-runtime-architecture](skills/agent-runtime-architecture/) | Choose model loops, planning, routing and stopping rules. |
 | [agent-systems-primitives](skills/agent-systems-primitives/) | Design reliable agent turns across queues, workers, tools and approvals. |
 | [agent-tool-execution](skills/agent-tool-execution/) | Design clear tool contracts and scoped execution for model actions. |
@@ -55,15 +59,26 @@ explains which skill handles each part.
 | [build-html-prototype](skills/build-html-prototype/) | Build document, interface, or visual HTML prototypes inside one disposable folder. |
 | [clean-copy](skills/clean-copy/) | Remove interface text users do not need while keeping facts they need to act, decide, and recover. |
 | [cqt-review](skills/cqt-review/) | Review code and migrations for ownership, dependencies, durable effects, state recovery, and evidence-backed correctness. |
+| [ddd-collaborative-design](skills/ddd-collaborative-design/) | Facilitate a domain design conversation with concrete examples. |
+| [ddd-patterns](skills/ddd-patterns/) | Apply a named domain pattern to a concrete business rule. |
+| [ddd-selecting-patterns](skills/ddd-selecting-patterns/) | Select domain patterns from business rules and team boundaries. |
+| [ddd-workflow](skills/ddd-workflow/) | Assess domain complexity and model one business journey. |
+| [design-skill-authoring-patterns](skills/design-skill-authoring-patterns/) | Turn design judgment into examples and testable skill instructions. |
 | [dev-process-bot-playtesting-and-tuning](skills/dev-process-bot-playtesting-and-tuning/) | Tune difficulty, thresholds, or other settings with automated bots or replays aimed at a target outcome. |
+| [dev-process-budgets-that-fail-the-build](skills/dev-process-budgets-that-fail-the-build/) | Enforce a measured size or latency limit in the build. |
+| [dev-process-bug-to-lint-rule](skills/dev-process-bug-to-lint-rule/) | Turn a recurring bug into a precise lint diagnostic. |
+| [dev-process-context-in-file-paths](skills/dev-process-context-in-file-paths/) | Scope checks to files with distinct constraints. |
+| [dev-process-dependency-boundaries-and-git-gates](skills/dev-process-dependency-boundaries-and-git-gates/) | Fix import cycles and measure their effect on test selection. |
 | [dev-process-deterministic-core-and-replay](skills/dev-process-deterministic-core-and-replay/) | Implement recorded-input replay with explicit compatibility, isolated effects, and divergence checks. |
+| [dev-process-everything-as-code](skills/dev-process-everything-as-code/) | Generate and verify assets from reviewable text sources. |
+| [dev-process-playbook](skills/dev-process-playbook/) | Choose a development check for a demonstrated risk. |
 | [dev-process-state-machine-verification](skills/dev-process-state-machine-verification/) | Check stateful event flows for counterexamples with explicit model bounds and implementation regressions. |
 | [distributed-systems-patterns](skills/distributed-systems-patterns/) | Choose consistency, coordination and capacity patterns for shared services. |
 | [external-effect-recovery](skills/external-effect-recovery/) | Reconcile ambiguous delivery and recover multi-step mutations safely. |
 | [frontend-system-principles](skills/frontend-system-principles/) | Build frontend journeys with scoped state, draft and replay recovery, consistent caching, and measured performance. |
 | [handoff-to-opencode](skills/handoff-to-opencode/) | Route limited, non-sensitive implementation work to a current free OpenCode model based on task needs within explicit paths. |
-| [implementation-quality](skills/implementation-quality/) | Start runnable projects and implement clear owners, complete journeys, generated assets, durable commands, and explicit failure recovery. |
-| [local-git-gates](skills/local-git-gates/) | Design or verify thin Git hooks and one canonical gate with dependency-aware routing, exact-commit qualification, CI/self-hosted agreement, regression rules, and performance budgets. |
+| [implementation-quality](skills/implementation-quality/) | Start runnable projects and implement clear owners, complete journeys, durable commands, and explicit failure recovery. |
+| [local-git-gates](skills/local-git-gates/) | Design or verify thin Git hooks and one canonical gate with dependency-aware routing, exact-commit qualification, and CI agreement on hosted or self-hosted runners. |
 | [multi-agent-coordination](skills/multi-agent-coordination/) | Compare single-agent execution with delegation, handoffs and fan-in. |
 | [nyan-editorial](skills/nyan-editorial/) | Develop ideas and draft or review source-grounded campaign, social, article, and learning content while preserving author judgment and project voice. |
 | [nyan-ui-visual-review](skills/nyan-ui-visual-review/) | Distill or scaffold visual foundations and critique compositions across media, including agent interfaces, using binding grid contracts, measured audits, rendered evidence, and verified optical exceptions. |
@@ -235,13 +250,54 @@ Check whether the current guards cover that case. Recommend a change only
 if you can show a gap. Keep this analysis read-only.
 ```
 
-### Add focused development checks
+### Improve agent guidance
 
-Use `local-git-gates` for recurring-defect checks, path-scoped constraints, and
-performance budgets. Use `implementation-quality` for text-authored asset
-pipelines. Keep project setup and selection of these capabilities with Omelet.
+| Question | Skill |
+| --- | --- |
+| How easily can an agent verify its own changes? | [Agent-Friendly Repo Eval](skills/agent-friendly-repo-eval/SKILL.md) |
+| How can a design skill teach visual judgment? | [Design Skill Authoring Patterns](skills/design-skill-authoring-patterns/SKILL.md) |
 
 ```text
+Use $agent-friendly-repo-eval to score this repo and identify the highest-impact fixes.
+Use $design-skill-authoring-patterns to teach a visual skill to catch clipped titles.
+```
+
+### Model a business decision
+
+| Question | Skill |
+| --- | --- |
+| Does our reservation process need domain modeling? | [DDD Workflow](skills/ddd-workflow/SKILL.md) |
+| How do we resolve competing definitions of complete? | [DDD Collaborative Design](skills/ddd-collaborative-design/SKILL.md) |
+| Which patterns fit these business boundaries? | [DDD Selecting Patterns](skills/ddd-selecting-patterns/SKILL.md) |
+| How should one aggregate protect capacity? | [DDD Patterns](skills/ddd-patterns/SKILL.md) |
+
+```text
+Use $ddd-workflow to model a reservation from request to confirmation.
+Use $ddd-collaborative-design to ask the team when an order becomes complete.
+Use $ddd-selecting-patterns to choose boundaries for billing and shipping.
+Use $ddd-patterns to protect the last seat with an aggregate.
+```
+
+### Add focused development checks
+
+Use [Local Git Gates](skills/local-git-gates/SKILL.md) to run the selected checks locally and in CI.
+
+| Question | Skill |
+| --- | --- |
+| Which check would have prevented this failure? | [Dev Process Playbook](skills/dev-process-playbook/SKILL.md) |
+| Can a lint rule catch this defect? | [Bug to Lint Rule](skills/dev-process-bug-to-lint-rule/SKILL.md) |
+| Which files should a special rule cover? | [Context in File Paths](skills/dev-process-context-in-file-paths/SKILL.md) |
+| Why does one shared import trigger every suite? | [Dependency Boundaries and Git Gates](skills/dev-process-dependency-boundaries-and-git-gates/SKILL.md) |
+| How can a bundle regression fail the build? | [Budgets That Fail the Build](skills/dev-process-budgets-that-fail-the-build/SKILL.md) |
+| How do we regenerate assets from editable text? | [Everything as Code](skills/dev-process-everything-as-code/SKILL.md) |
+
+```text
+Use $dev-process-playbook to choose a check for our last release failure.
+Use $dev-process-bug-to-lint-rule to catch direct clock calls in replayable code.
+Use $dev-process-context-in-file-paths to scope purity rules to calculation files.
+Use $dev-process-dependency-boundaries-and-git-gates to break import cycles and replay CI selection.
+Use $dev-process-budgets-that-fail-the-build to fail the build when the compressed bundle exceeds its limit.
+Use $dev-process-everything-as-code to generate card images from a palette and a grid.
 Use $dev-process-state-machine-verification to check this subsystem's interleaved events and recovery rules.
 Use $dev-process-deterministic-core-and-replay to reproduce this failure from recorded inputs.
 Use $dev-process-bot-playtesting-and-tuning to tune these settings and evaluate them on held-out inputs.

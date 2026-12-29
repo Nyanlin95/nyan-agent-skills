@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bug to Lint Rule"
+  short_description: "Turn a recurring bug into a precise lint diagnostic"
+  default_prompt: "Use $dev-process-bug-to-lint-rule to turn a recurring bug into a precise lint diagnostic."

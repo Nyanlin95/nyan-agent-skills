@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDD Collaborative Design"
+  short_description: "Facilitate a domain design conversation with concrete examples"
+  default_prompt: "Use $ddd-collaborative-design to facilitate a domain design conversation with concrete examples."

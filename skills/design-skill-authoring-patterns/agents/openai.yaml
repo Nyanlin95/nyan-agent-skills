@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Skill Authoring Patterns"
+  short_description: "Turn design judgment into examples and testable skill instructions"
+  default_prompt: "Use $design-skill-authoring-patterns to turn design judgment into examples and testable skill instructions."

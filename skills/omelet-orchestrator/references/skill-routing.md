@@ -22,7 +22,11 @@ Use these sibling-relative links in this repository or when the linked skills ar
 | Discover and compare structural improvements | [architecture-candidate-finder](../../architecture-candidate-finder/SKILL.md) | Return evidence and options before implementing a redesign. |
 | Project vision or acceptance policy | [vision](../../vision/SKILL.md) | Select for an explicit vision draft or revision. Keep ordinary implementation plans with the project owner. |
 | Challenge an uncertain decision-critical claim | [adversarial-review](../../adversarial-review/SKILL.md) | Use bounded counterexamples; avoid adding a routine second review. |
-| Shared hooks, CI agreement, recurring defects and budgets | [local-git-gates](../../local-git-gates/SKILL.md) | Keep regression tests in their owning suite and recurring enforcement in the existing gate. |
+| Choose a development check | [dev-process-playbook](../../dev-process-playbook/SKILL.md) | Route a specific constraint directly to its specialist. |
+| Repository readiness for coding agents | [agent-friendly-repo-eval](../../agent-friendly-repo-eval/SKILL.md) | Score repository evidence separately from agent outcomes. |
+| Teach visual judgment in a skill | [design-skill-authoring-patterns](../../design-skill-authoring-patterns/SKILL.md) | Use examples and rendered checks. |
+| Domain modeling journey | [ddd-workflow](../../ddd-workflow/SKILL.md) | Check whether simpler operations suffice first. |
+| Shared hooks and CI agreement | [local-git-gates](../../local-git-gates/SKILL.md) | Keep regression tests in their owning suite and recurring enforcement in the existing gate. |
 | Visual foundations, geometry, composition and verdict | [nyan-ui-visual-review](../../nyan-ui-visual-review/SKILL.md) | Follow the entrypoint's required visual pair; retain its grid, evidence, and verdict ownership. |
 | Author or remove unnecessary interface text | [clean-copy](../../clean-copy/SKILL.md) | Preserve facts, decisions, recovery and accessible meaning. |
 | Review changed copy and related accessibility | [ui-copy-review](../../ui-copy-review/SKILL.md) | Keep findings read-only; avoid treating it as a complete accessibility audit. |

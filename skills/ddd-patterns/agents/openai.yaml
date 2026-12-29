@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDD Patterns"
+  short_description: "Apply a named domain pattern to a concrete business rule"
+  default_prompt: "Use $ddd-patterns to apply a named domain pattern to a concrete business rule."

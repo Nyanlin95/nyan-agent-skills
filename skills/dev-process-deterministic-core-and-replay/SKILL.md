@@ -15,6 +15,8 @@ Choose among [decision replay, workflow recovery and fresh evaluation](reference
 
 Preserve event ordering and clock semantics; distinguish domain timestamps from elapsed processing time. Define floating-point and runtime compatibility limits before promising exact replay. Reject incomplete or incompatible recordings explicitly, and verify a valid replay plus a missing-input or version-mismatch failure. Keep recordings minimal and sanitized; replay external effects through isolated substitutes.
 
+For timestamped streams, retain arrival order alongside event time. Replay a late or duplicated event as a regression and compare the output sequence, even when final state agrees.
+
 Validate input provenance and authoritative rules separately when checking a submitted score or result. Reproducing a claimed run alone does not prove the inputs were genuine.
 
 Report the replay command, compatibility boundary, checks, and any nondeterminism left outside the model.

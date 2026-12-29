@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent-Friendly Repo Eval"
+  short_description: "Score repository readiness for coding agents with cited evidence"
+  default_prompt: "Use $agent-friendly-repo-eval to score repository readiness for coding agents with cited evidence."

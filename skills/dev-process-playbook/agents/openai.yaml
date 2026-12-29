@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Process Playbook"
+  short_description: "Choose a development check for a demonstrated risk"
+  default_prompt: "Use $dev-process-playbook to choose a development check for a demonstrated risk."

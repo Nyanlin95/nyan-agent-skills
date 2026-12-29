@@ -32,6 +32,17 @@
       "keywords": ["supervisor topology"]
     }
   },
+  "agent-friendly-repo-eval": {
+    "should_trigger": {
+      "prompt": "Run an agent readiness assessment of this repo and cite the evidence for each score.",
+      "keywords": ["agent readiness assessment"]
+    },
+    "should_not_trigger": {
+      "instead": "dev-process-playbook",
+      "prompt": "Help with choosing development checks for an agent-assisted project after our first broken release.",
+      "keywords": ["choosing development checks"]
+    }
+  },
   "agent-runtime-architecture": {
     "should_trigger": {
       "prompt": "Choose an agent control loop for a research task with uncertain steps.",
@@ -120,6 +131,61 @@
       "keywords": ["module boundaries"]
     }
   },
+  "ddd-collaborative-design": {
+    "should_trigger": {
+      "prompt": "Facilitate a domain workshop to clarify what a completed order means to billing and shipping.",
+      "keywords": ["domain workshop"]
+    },
+    "should_not_trigger": {
+      "instead": "ddd-workflow",
+      "prompt": "Walk through a domain modeling workflow for reservations and check whether simple record editing is enough.",
+      "keywords": ["domain modeling workflow"]
+    }
+  },
+  "ddd-patterns": {
+    "should_trigger": {
+      "prompt": "Apply a named DDD pattern, the aggregate, to prevent double booking.",
+      "keywords": ["named DDD pattern"]
+    },
+    "should_not_trigger": {
+      "instead": "ddd-selecting-patterns",
+      "prompt": "Help with DDD pattern selection for two teams that share customer records but disagree on identity.",
+      "keywords": ["DDD pattern selection"]
+    }
+  },
+  "ddd-selecting-patterns": {
+    "should_trigger": {
+      "prompt": "Help with DDD pattern selection for two teams that share customer records but disagree on identity.",
+      "keywords": ["DDD pattern selection"]
+    },
+    "should_not_trigger": {
+      "instead": "ddd-patterns",
+      "prompt": "Apply a named DDD pattern, the aggregate, to prevent double booking.",
+      "keywords": ["named DDD pattern"]
+    }
+  },
+  "ddd-workflow": {
+    "should_trigger": {
+      "prompt": "Walk through a domain modeling workflow for reservations and check whether simple record editing is enough.",
+      "keywords": ["domain modeling workflow"]
+    },
+    "should_not_trigger": {
+      "instead": "ddd-selecting-patterns",
+      "prompt": "Help with DDD pattern selection for two teams that share customer records but disagree on identity.",
+      "keywords": ["DDD pattern selection"]
+    }
+  },
+  "design-skill-authoring-patterns": {
+    "should_trigger": {
+      "prompt": "Help me with authoring a design skill that catches clipped text in responsive cards.",
+      "keywords": ["authoring a design skill"]
+    },
+    "should_not_trigger": {
+      "instead": "dev-process-everything-as-code",
+      "prompt": "Make the card asset pipelines reproducible from palette files and check the rendered result.",
+      "keywords": ["asset pipelines"]
+    }
+  },
   "dev-process-bot-playtesting-and-tuning": {
     "should_trigger": {
       "prompt": "Use headless bots to adjust the difficulty until the median round lasts six minutes. Check the new settings on seeds you held back during tuning.",
@@ -131,6 +197,50 @@
       "keywords": ["deterministic", "replay"]
     }
   },
+  "dev-process-budgets-that-fail-the-build": {
+    "should_trigger": {
+      "prompt": "Add a build budget for the compressed client bundle and test the exact limit.",
+      "keywords": ["build budget"]
+    },
+    "should_not_trigger": {
+      "instead": "dev-process-dependency-boundaries-and-git-gates",
+      "prompt": "Fix circular imports and compare the suites selected for the same changes before and after.",
+      "keywords": ["circular imports"]
+    }
+  },
+  "dev-process-bug-to-lint-rule": {
+    "should_trigger": {
+      "prompt": "Turn this recurring bug into a lint check that catches direct clock calls and accepts injected clocks.",
+      "keywords": ["recurring bug"]
+    },
+    "should_not_trigger": {
+      "instead": "dev-process-context-in-file-paths",
+      "prompt": "Use file paths to scope the clock restriction to pure calculations.",
+      "keywords": ["file paths"]
+    }
+  },
+  "dev-process-context-in-file-paths": {
+    "should_trigger": {
+      "prompt": "Use file paths to scope the clock restriction to pure calculations.",
+      "keywords": ["file paths"]
+    },
+    "should_not_trigger": {
+      "instead": "dev-process-bug-to-lint-rule",
+      "prompt": "Turn this recurring bug into a lint check that catches direct clock calls and accepts injected clocks.",
+      "keywords": ["recurring bug"]
+    }
+  },
+  "dev-process-dependency-boundaries-and-git-gates": {
+    "should_trigger": {
+      "prompt": "Fix circular imports and compare the suites selected for the same changes before and after.",
+      "keywords": ["circular imports"]
+    },
+    "should_not_trigger": {
+      "instead": "dev-process-bug-to-lint-rule",
+      "prompt": "Turn this recurring bug into a lint check that catches direct clock calls and accepts injected clocks.",
+      "keywords": ["recurring bug"]
+    }
+  },
   "dev-process-deterministic-core-and-replay": {
     "should_trigger": {
       "prompt": "Make the match simulator deterministic so I can replay a frozen match from its seed and input log. Flag the first step where the replay diverges.",
@@ -140,6 +250,28 @@
       "instead": "dev-process-state-machine-verification",
       "prompt": "Model the timeout and final move as interleaved events. Show whether the match can get stuck or finish twice.",
       "keywords": ["interleaved events"]
+    }
+  },
+  "dev-process-everything-as-code": {
+    "should_trigger": {
+      "prompt": "Make the card asset pipelines reproducible from palette files and check the rendered result.",
+      "keywords": ["asset pipelines"]
+    },
+    "should_not_trigger": {
+      "instead": "dev-process-budgets-that-fail-the-build",
+      "prompt": "Add a build budget for the compressed client bundle and test the exact limit.",
+      "keywords": ["build budget"]
+    }
+  },
+  "dev-process-playbook": {
+    "should_trigger": {
+      "prompt": "Help with choosing development checks for an agent-assisted project after our first broken release.",
+      "keywords": ["choosing development checks"]
+    },
+    "should_not_trigger": {
+      "instead": "agent-friendly-repo-eval",
+      "prompt": "Run an agent readiness assessment of this repo and cite the evidence for each score.",
+      "keywords": ["agent readiness assessment"]
     }
   },
   "dev-process-state-machine-verification": {

@@ -23,7 +23,7 @@ Favor an early, coherent working slice over a wide set of disconnected screens. 
 
 Make routine setup invisible where practical, while keeping consequential assumptions and actual limitations clear. Bring the user a running result or native artifact early enough to react to real work. Ask for feedback at meaningful product or design decisions rather than after every file or edit. Continue ordinary authorized implementation and verification without another permission round.
 
-Select checks from demonstrated risks rather than installing a fixed development playbook. Use `local-git-gates` for recurring-defect checks and enforced budgets, `implementation-quality` for generated assets, and the focused `dev-process-state-machine-verification`, `dev-process-deterministic-core-and-replay`, or `dev-process-bot-playtesting-and-tuning` skill only when the subsystem needs that capability. Keep domain procedures with those owners; do not require a rule log, naming scheme, formal model, or per-system skill for every new project.
+Select checks from demonstrated risks with the [Dev Process Playbook](../../dev-process-playbook/SKILL.md). Use [Local Git Gates](../../local-git-gates/SKILL.md) for integration. Avoid requiring a rule log, naming scheme, formal model or per-system skill for every project.
 
 Keep the starting point easy to evolve through clear owners, native project conventions, and honest integration boundaries. Avoid speculative platforms and silent demo shortcuts. Distinguish illustrative data, temporary storage, simulated providers, and unverified deployment from working capabilities. Track only material shortcuts beside their owner, with their consequence and the condition that requires replacement.
 

@@ -1,6 +1,6 @@
 ---
 name: local-git-gates
-description: Design, install, review, or improve repository-local Git hooks and verification gates, including their agreement with CI and self-hosted execution. Use for pre-commit/pre-push checks, changed-path or dependency-aware routing, exact-commit qualification, reproducible gate commands, hook or runner verification, recurring-defect checks, path-scoped constraints, and performance budgets. Use also to speed up local checks and test suites while preserving coverage. Derive commands and policy from the target repository; keep one gate owner and distinguish working-tree feedback from publication proof.
+description: Design, install, review, or improve repository-local Git hooks and verification gates, including their agreement with CI and self-hosted execution. Use for pre-commit/pre-push checks, changed-path or dependency-aware routing, exact-commit qualification, reproducible gate commands, hook or runner verification, integration of existing checks. Use also to speed up local checks and test suites while preserving coverage. Derive commands and policy from the target repository; keep one gate owner and distinguish working-tree feedback from publication proof.
 ---
 
 # Local Git Gates
@@ -59,7 +59,7 @@ Handle paths as opaque data with NUL-delimited Git output and argument arrays. A
 
 ## Add enforced constraints
 
-Read [Enforced constraints](references/enforced-constraints.md) for regression rules, path-scoped constraints, or performance budgets. Keep check logic with its existing owner and integrate through the canonical gate; preserve project conventions and justify measurement limits.
+Use [dev-process-dependency-boundaries-and-git-gates](../dev-process-dependency-boundaries-and-git-gates/SKILL.md) for dependency rules and selection measurements. Read [Enforced constraints](references/enforced-constraints.md) for regression rules, path-scoped constraints, or performance budgets. Keep check logic with its existing owner and integrate through the canonical gate; preserve project conventions and justify measurement limits.
 
 ## Agree with CI and self-hosted execution
 

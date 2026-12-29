@@ -1,0 +1,4 @@
+interface:
+  display_name: "Budgets That Fail the Build"
+  short_description: "Enforce a measured size or latency limit in the build"
+  default_prompt: "Use $dev-process-budgets-that-fail-the-build to enforce a measured size or latency limit in the build."

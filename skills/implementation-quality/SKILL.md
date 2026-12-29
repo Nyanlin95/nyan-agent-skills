@@ -1,6 +1,6 @@
 ---
 name: implementation-quality
-description: Start runnable projects or implement and refactor repository code with simple design, clear ownership, and explicit failure behavior. Use for a blank repository, first working product journey, code changes, ownership or component boundaries, text-authored asset pipelines, and parity-tested migrations or temporary forks, including skill-library files. Do not use for read-only reviews, planning-only work, or trivial mechanical edits; use cqt-review for evidence-based review and recommendations.
+description: Start runnable projects or implement and refactor repository code with simple design, clear ownership, and explicit failure behavior. Use for a blank repository, first working product journey, code changes, ownership or component boundaries, and parity-tested migrations or temporary forks, including skill-library files. Do not use for read-only reviews, planning-only work, or trivial mechanical edits; use cqt-review for evidence-based review and recommendations.
 ---
 
 # Implementation Quality
@@ -122,7 +122,7 @@ Create an abstraction only for a stable concept, an ownership or external bounda
 
 ## Generated assets
 
-Read [generated-assets.md](references/generated-assets.md) for assets authored as text and rendered or packed by a build. Preserve native workflows when they serve the artifact better, and inspect or play the final output in its consumer.
+Read [dev-process-everything-as-code](../dev-process-everything-as-code/SKILL.md) for assets authored as text and rendered or packed by a build. Preserve native workflows when they serve the artifact better, and inspect or play the final output in its consumer.
 
 ## Migrations
 

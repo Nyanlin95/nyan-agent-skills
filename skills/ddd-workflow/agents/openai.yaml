@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDD Workflow"
+  short_description: "Assess domain complexity and model one business journey"
+  default_prompt: "Use $ddd-workflow to assess domain complexity and model one business journey."

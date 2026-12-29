@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context in File Paths"
+  short_description: "Scope checks to files with distinct constraints"
+  default_prompt: "Use $dev-process-context-in-file-paths to scope checks to files with distinct constraints."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDD Selecting Patterns"
+  short_description: "Select domain patterns from business rules and team boundaries"
+  default_prompt: "Use $ddd-selecting-patterns to select domain patterns from business rules and team boundaries."
