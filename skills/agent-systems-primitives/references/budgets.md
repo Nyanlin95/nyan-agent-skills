@@ -22,4 +22,14 @@ For independent parallel calls with slow probability p, estimate the chance of a
 
 Reserve request count, estimated input and output tokens, and a tenant concurrency slot atomically across workers at call admission. Reconcile actual usage once, including overages. Account conservatively for missing usage. Release slots on completion and recover abandoned reservations safely.
 
-Choose a fixed counter for coarse windows, a sliding timestamp log for a strict rolling cap, a token bucket for bounded bursts or GCRA for pacing by theoretical arrival time. Do not promise a strict rolling cap from a refill rate. Shed background work first. Adjust concurrency gradually against measured latency and throttling.
+Choose a fixed counter for coarse windows, a sliding timestamp log for a strict rolling cap, a token bucket for bounded bursts or GCRA for pacing by theoretical arrival time. Do not promise a strict rolling cap from a refill rate. Adjust concurrency gradually against measured latency and throttling.
+
+## Propagate criticality
+
+Propagate [request criticality](https://sre.google/sre-book/handling-overload/) downstream across shared pools. Defer or shed eligible background work before live turns. Preserve accepted obligations.
+
+## Bound expensive admission checks
+
+Trace admission at the proposed concurrency with representative tenant sizes. Bound expensive entitlement or billing checks inside the turn deadline. Precompute or incrementally maintain totals only with an explicit freshness rule. Resolve whether a timed-out request was admitted before retrying it.
+
+Recheck shared quotas and provider throttling at the new cap. Use [Perf Hill Climb](../../perf-hillclimb/SKILL.md) to compare queue wait and completed throughput. Report untested provider limits explicitly.

@@ -1,6 +1,6 @@
 ---
 name: agent-systems-primitives
-description: Use when designing or implementing an agent runtime, model and tool harness, durable agent turns, approval gates, worker leases, streaming deadlines, shared provider quotas or distributed tracing across a model workflow. Exclude isolated effect recovery, formal verification, exact replay, prompt-only edits and standalone code review.
+description: Use when designing or implementing an agent runtime, model and tool harness, durable agent turns, approval gates, trusted memory writes, remote agent sessions, paused workflows, operator replay, worker leases, streaming deadlines, shared provider quotas or distributed tracing across a model workflow. Exclude isolated effect recovery, formal verification, exact replay, prompt-only edits and standalone code review.
 ---
 
 # Agent Systems Primitives
@@ -40,6 +40,10 @@ For a narrow problem go directly to its owner. Combine specialists only where th
 | Agent outcome quality and cost attribution | [Agent Evaluation and Observability](../agent-evaluation-and-observability/SKILL.md) |
 | Which work must survive a crash, who may claim it and how to drain it | [Queues and workers](references/queues-workers.md) |
 | Which states, approvals and playbook checks allow a mutation | [Lifecycle and commit gates](references/lifecycle.md) |
+| Which content and sources may influence actions or write memory, and which tools and secrets a task may use | [Trust boundaries and memory writes](references/trust-boundaries.md) |
+| Where approval state lives, how a decision is captured, holds before dispatch, fact checks and audited replay | [Approvals, holds and operator replay](references/approvals-holds-and-replay.md) |
+| How a multi-step turn resumes after a crash, pause or deploy | [Durable execution](references/durable-execution.md) |
+| How remote and mobile clients follow, resume and control sessions | [Remote agent transport and session continuity](references/remote-sessions.md) |
 | How to divide time, retry traffic and shared capacity | [Timeouts, retries and rate limits](references/budgets.md) |
 | How to follow a turn across services and delayed actions | [Tracing and rollout](references/tracing.md) |
 | How to reduce turn latency, contention or cost safely | [Optimization patterns](references/optimization-patterns.md) |
@@ -49,6 +53,43 @@ For a narrow problem go directly to its owner. Combine specialists only where th
 | How to reproduce a run exactly from recorded inputs | [Deterministic Core and Replay](../dev-process-deterministic-core-and-replay/SKILL.md) |
 
 Read each selected sibling's entrypoint. Keep ordinary restart recovery local to the harness. If an independent installation lacks a needed sibling, identify the missing coverage and keep uncertain mutations blocked.
+
+## Locate a failure pattern
+
+### Trust and tools
+
+- [Keep retrieved instructions out of the plan](references/trust-boundaries.md#treat-external-content-as-data)
+- [Block dispatch until required checks pass](references/trust-boundaries.md#run-blocking-checks-before-side-effects)
+- [Scope task permissions and distrust tool hints](references/trust-boundaries.md#grant-the-least-capability-per-task)
+- [Check what the sandbox actually isolates](references/trust-boundaries.md#sandbox-execution-and-know-its-limits)
+- [Collect secrets outside the conversation](references/trust-boundaries.md#keep-secrets-out-of-the-agent-channel)
+- [Gate memory writes by source and risk](references/trust-boundaries.md#write-memory-only-from-trusted-sources)
+
+### Review and dispatch
+
+- [Resolve approval IDs against server state](references/approvals-holds-and-replay.md#keep-approval-state-on-the-server)
+- [Require deliberate reviewer activation](references/approvals-holds-and-replay.md#capture-deliberate-decisions)
+- [Race Undo against a durable dispatch deadline](references/approvals-holds-and-replay.md#hold-before-dispatch-so-the-approver-can-undo)
+- [Check reworded answers for identical facts](references/approvals-holds-and-replay.md#check-facts-in-code-before-automatic-reuse)
+- [Audit and bound operator replay](references/approvals-holds-and-replay.md#replay-dead-lettered-jobs-with-an-audit-trail)
+- [Reduce approval fatigue without skipping required decisions](references/approvals-holds-and-replay.md#limit-approval-fatigue)
+- [Stop autonomous dispatch by scope](references/approvals-holds-and-replay.md#provide-a-scoped-kill-switch)
+
+### Recovery and capacity
+
+- [Reuse journaled step results](references/durable-execution.md#record-each-step)
+- [Protect effects before a replayed pause](references/durable-execution.md#expect-code-before-a-pause-to-run-again)
+- [Resume old snapshots across deployments](references/durable-execution.md#version-paused-state)
+- [Restore timers across restarts](references/durable-execution.md#use-durable-timers-for-waits)
+- [Propagate criticality before shedding work](references/budgets.md#propagate-criticality)
+- [Bound expensive admission checks before raising concurrency](references/budgets.md#bound-expensive-admission-checks)
+
+### Remote sessions
+
+- [Render structured changes locally](references/remote-sessions.md#render-locally-and-sync-structured-state)
+- [Choose replay or snapshot from a log cursor](references/remote-sessions.md#resume-from-a-cursor)
+- [Confirm optimistic updates by server sequence](references/remote-sessions.md#show-actions-early-confirm-with-server-state)
+- [Give reconnects one owner and keep mutations separate](references/remote-sessions.md#own-reconnection-in-one-place)
 
 ## Compose the eight primitives
 

@@ -45,8 +45,8 @@
   },
   "agent-systems-primitives": {
     "should_trigger": {
-      "prompt": "Design an agent runtime that releases workers during approval and resumes within shared provider quotas.",
-      "keywords": ["agent runtime", "shared provider quotas"]
+      "prompt": "Design an agent runtime that resumes remote agent sessions after approval within shared provider quotas.",
+      "keywords": ["agent runtime", "remote agent sessions", "shared provider quotas"]
     },
     "should_not_trigger": {
       "instead": "external-effect-recovery",

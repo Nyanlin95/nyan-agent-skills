@@ -9,7 +9,7 @@
 | Semantic knowledge or preferences | Authoritative profile or source lookup | Reuse justifies an approved derived store | Correct a preference, then ask about both dates |
 | Procedures and authority | Current governed instructions | Version procedures through their existing owner | Retrieve an obsolete summary claiming permission |
 
-Keep policy and current instructions separate from retrieved data. Treat quoted instructions and model-derived memories as evidence with provenance. Resolve authority in trusted code. Keep uncertain inferences distinct from user-confirmed facts.
+Keep policy and current instructions separate from retrieved data. Treat quoted instructions and model-derived memories as evidence with provenance. Resolve authority in trusted code. Keep uncertain inferences distinct from user-confirmed facts. Gate promotion with [trusted memory writes](../../agent-systems-primitives/references/trust-boundaries.md#write-memory-only-from-trusted-sources).
 
 ## Assemble a turn
 

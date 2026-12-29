@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Systems Primitives"
-  short_description: "Design reliable agent turns across queues, workers, tools and approvals"
-  default_prompt: "Use $agent-systems-primitives to design a durable agent turn and show how its workers, budgets, commit gates and traces handle failures."
+  short_description: "Design durable agent turns with trust checks, approvals and remote session recovery"
+  default_prompt: "Use $agent-systems-primitives to design a durable agent turn and show how its trust checks, approvals and recovery paths handle failures."

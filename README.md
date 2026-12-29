@@ -48,7 +48,7 @@ explains which skill handles each part.
 | [agent-context-and-memory](skills/agent-context-and-memory/) | Select, compress and refresh evidence across model turns. |
 | [agent-evaluation-and-observability](skills/agent-evaluation-and-observability/) | Measure agent outcomes, trajectory quality, reliability and cost. |
 | [agent-runtime-architecture](skills/agent-runtime-architecture/) | Choose model loops, planning, routing and stopping rules. |
-| [agent-systems-primitives](skills/agent-systems-primitives/) | Design reliable agent turns across queues, workers, tools and approvals. |
+| [agent-systems-primitives](skills/agent-systems-primitives/) | Design durable agent turns with trust checks, approvals and remote session recovery. |
 | [agent-tool-execution](skills/agent-tool-execution/) | Design clear tool contracts and scoped execution for model actions. |
 | [architecture-candidate-finder](skills/architecture-candidate-finder/) | Find and explain evidence-backed candidates for improving design patterns, module boundaries, and architecture decisions. |
 | [autoresearch](skills/autoresearch/) | Run benchmark-guided experiments with automatic Git verdicts and durable learnings. |
@@ -214,6 +214,8 @@ Use $wonder-design-workflow to update this Wonder design and verify each request
 
 Use [Agent Systems Primitives](skills/agent-systems-primitives/SKILL.md) to
 follow a request from arrival through the model, tools, and final outcome.
+Use the [pattern index](skills/agent-systems-primitives/SKILL.md#locate-a-failure-pattern)
+for trusted memory writes, approval holds, paused work and remote sessions.
 For a narrower question, go directly to the relevant specialist.
 
 | Question | Skill |
@@ -226,6 +228,7 @@ For a narrower question, go directly to the relevant specialist.
 | What can we do when a send times out and delivery is uncertain? | [External Effect Recovery](skills/external-effect-recovery/SKILL.md) |
 | Can a late approval authorize a changed proposal? | [State-Machine Verification](skills/dev-process-state-machine-verification/SKILL.md) |
 | Where does a recorded run first diverge? | [Deterministic Core and Replay](skills/dev-process-deterministic-core-and-replay/SKILL.md) |
+| Did a higher concurrency cap improve completed throughput? | [Perf Hill Climb](skills/perf-hillclimb/SKILL.md) |
 | Which workflow succeeds more often at the same cost? | [Agent Evaluation and Observability](skills/agent-evaluation-and-observability/SKILL.md) |
 
 ```text
