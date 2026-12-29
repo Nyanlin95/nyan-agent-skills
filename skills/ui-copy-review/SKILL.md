@@ -108,6 +108,9 @@ Do not replace specific language with generic friendly language.
 
 Do not remove information needed for confidence, consent, or recovery.
 
+- Compare locked positioning and status lines verbatim against the approved brand guide, including undo countdown wording. Flag an unauthorized change as a release blocker and cite the locked source.
+- Trace rendered labels, interpolations and fallback errors for leaked system terms, exception names or internal IDs. Flag these in customer and operator copy while preserving public reference numbers people need for support.
+
 ## Classify findings
 
 Give every finding one change status when comparison evidence exists:

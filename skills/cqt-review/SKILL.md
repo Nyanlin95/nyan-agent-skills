@@ -40,6 +40,8 @@ Read [references/review-guide.md](references/review-guide.md) for detailed check
 
 Select the guide's durable-operation, approval/version, draft/replay, and performance checks only when the reviewed flow crosses those boundaries. Trace the complete result and recovery path instead of treating a receipt, lease, version string, socket, or passing metric flag as sufficient evidence by itself.
 
+For a new or renamed domain error, exception or event, search the full test tree, including nightly and live fixtures, for the old and new identifiers. Trace serialized names through expected metadata and telemetry. Distinguish intentional compatibility cases from stale expectations.
+
 ## Review model
 
 Evaluate three dimensions:

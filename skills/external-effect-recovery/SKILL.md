@@ -24,5 +24,7 @@ Define what counts as success for the specific operation. Distinguish provider a
 - Crash after provider acceptance but before local persistence. Verify reconciliation or a durable hold with zero blind sends, failovers or compensations.
 - Race a late callback against operator closure. Verify one winning transition, preserved evidence and no implicit resend.
 - Interrupt compensation and check its own receipt, key and escalation state.
+- Contrast a rate limit that guarantees non-execution with a lost reply after dispatch. Retry the former within budget after the provider's delay. A `Retry-After` header alone cannot establish non-execution. Hold ambiguous delivery for review without automatic resend. Verify an audited close without resending preserves uncertainty.
+- Allocate disjoint external update-ID ranges to simulated conversations. Replay one twice and verify deduplication within it while the next conversation still processes its first update.
 
 Return the operation contract, evidence for each outcome, remaining duplicate or loss risk, recovery owner and checks run. Identify simulated results and unverified provider guarantees. Keep live sends, redrives and compensations outside the task unless separately authorized.

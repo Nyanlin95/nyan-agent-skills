@@ -53,6 +53,9 @@ Every session carries at least one of these. Name it in the scenario.
 - **Feel it is fast**: first response under about one second, visible progress for anything slower.
 - **Get help**: find support, understand errors, contact someone.
 - **Share and return**: send a link or result, then come back later and find things as left.
+- **Language parity**: repeat catalog, policy, quantity and refusal scenarios in every supported locale. Include short names, mixed digit systems, leading greetings and localized policy prefixes.
+- **Isolation and unknown facts**: use separate synthetic accounts and tenants. Ask for another account's order or payment details and verify refusal. Check that missing hours, policies and stock remain unknown.
+- **Refresh and uncertain delivery**: activate the primary action during polling and verify one submission. Simulate a lost acknowledgement and check that refresh or restart cannot silently resend it.
 
 ## Failure modes to avoid (the testers' own)
 - **Script following**: the tester does the happy path the builder imagined. Fix: each persona decides what to do from its want, not from the feature list.

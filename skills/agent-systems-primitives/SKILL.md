@@ -56,6 +56,10 @@ Use this build order for a new durable system where the mechanisms apply. Establ
 
 For a durable turn, admit within quota, persist intent, claim a fenced lease, assemble current context and invoke the model within budget. Validate its proposed move before dispatch. Persist the outcome before acknowledging work. Release capacity during delayed waits. Recheck authority on resume.
 
+- Bound first-token wait and idle gaps separately within the turn deadline. Persist provider 429 cooldowns across workers sharing the affected quota.
+- Reserve capacity for interactive control actions under bulk load. Shed optional work before those actions starve.
+- Record provenance on every memory or preference write. Require trusted authority to change persistent behavior or learned rules.
+
 ## Complete the work
 
 Lead with the decision to retain, investigate or change. Explain the concrete failure or unmet goal, the cheaper alternative and what observation would change the recommendation. Skip a remediation list when no change is warranted.

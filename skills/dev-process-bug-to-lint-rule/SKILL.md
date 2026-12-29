@@ -17,3 +17,14 @@ Prefer a behavioral regression test when syntax cannot reliably distinguish the 
 For example, resolve a forbidden clock call through aliases in replayable code. Accept a same-named method on an unrelated object. Point the diagnostic to the injected clock. If reachability depends on runtime state, reproduce the failing sequence in a test instead.
 
 Report the originating defect, detection limits, fixture outcomes, existing matches and remaining exceptions. Keep the rationale beside the rule.
+
+## Good first rules
+
+Choose candidates only where the project contract supports them.
+
+- Detect a second pool checkout through a helper inside a transaction.
+- Flag ignored affected-row counts on guarded updates and deletes. Accept equivalent returned-row checks.
+- Detect English-only prefix branches in multilingual parsers.
+- Flag literal polling intervals that bypass shared reconciliation.
+- Catch global shortcuts bound to irreversible actions.
+- Compare browser test discovery with the CI routing manifest to find unregistered files.

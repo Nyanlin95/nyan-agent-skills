@@ -104,6 +104,11 @@ Read [durable-effects.md](references/durable-effects.md) when a change spans per
 
 Keep the model proportional. Reuse existing receipts, transactions, outboxes, worker claims, and version owners instead of adding a parallel execution system. Verify the lost-response and stale-executor boundaries through the repository's existing isolated journeys when they affect the change.
 
+- Pass the active transaction through every database callee. Avoid a second pool checkout inside the callback. Document and follow one lock order across writers.
+- Require exactly one affected or returned row for a single-record update or delete guarded by status, version or claim. Report a miss as a conflict and abort unexpected multi-row writes.
+- Clear, migrate or invalidate dependent artifacts in the same transaction as an authoritative change. For example, invalidate payment instructions when the account changes. Block stale external copies from use until reconciled.
+- Parse localized fields through a shared multilingual lexicon. Return an explicit `unknown` for unmatched input and preserve existing fields. Avoid English-only prefix tests that silently redirect text.
+
 ## Verification strength
 
 Match the proof to the risk of the changed behavior.
@@ -127,6 +132,8 @@ Read [dev-process-everything-as-code](../dev-process-everything-as-code/SKILL.md
 ## Migrations
 
 Use a fork only as a temporary parallel implementation, prove parity before moving callers, and treat persisted schema or data changes as their own lifecycle. Read [migrations.md](references/migrations.md) and complete each applicable lifecycle step in order. For a multi-unit migration, use the project's existing tracker or a compact table to record what moved, why, evidence, result and remaining work.
+
+- In a tenant schema using row-level security, enable and force it on each new tenant table in the creating migration. Reference tenant-owned parents through composite foreign keys such as `(tenant_id, parent_id)` targeting `(tenant_id, id)`. Verify same-tenant access and cross-tenant rejection under the application role.
 
 ## Before finishing
 

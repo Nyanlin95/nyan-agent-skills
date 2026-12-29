@@ -66,6 +66,8 @@ Read [Effect and recovery attacks](references/effect-recovery-attacks.md) when t
 - Find a second writer, cached copy, fallback, or UI-side policy that contradicts the claimed source of truth.
 - Simulate retry, duplicate delivery, cancellation, stale read, concurrent action, partial write, restart, and rollback boundaries in an authorized test environment.
 - Check whether a migration leaves callers, data, tests, or feature work on two active owners.
+- Trace transaction callbacks through helpers for a second pool checkout. Compare lock order across competing writers and try a schedule where each waits for the other.
+- Replace an authoritative account, owner or currency in an isolated case. Try to use an old payment code, linked draft or cached total after the change.
 
 ### Failure and recovery
 
@@ -94,6 +96,8 @@ Read [Effect and recovery attacks](references/effect-recovery-attacks.md) when t
 - Challenge a completion claim that rests on passing tests when the repository's typecheck, build, format, or scoped local gate fails for the changed path.
 - Challenge an accessibility claim backed only by `tabindex` or handler presence when ARIA state values, focus lifecycle, skip-link routing, or reduced-motion behavior are untested.
 - Verify diagnostics, metrics, traces, user-visible status, and recovery instructions when the decision depends on operability.
+- Identify the product failure each new test would catch. Challenge assertionless cases and exact SQL comparisons that still pass with incorrect behavior. Trace renamed errors through telemetry and metadata fixtures.
+- Match required CI results to the exact revision proposed for merge, including the integration commit where required. Treat skipped, absent or earlier results as missing proof.
 
 ### CQT report challenge
 

@@ -21,6 +21,8 @@ Prefer a direct leaf import where the public contract allows it. Convert a type-
 
 Express the allowed directions in the existing linter or graph checker. For example, allow UI to import contracts and reject a re-export of a server implementation through contracts. Test an allowed edge, a forbidden alias, a transitive cycle and a repair. Name the offending import and permitted replacement in diagnostics.
 
+Place cheap size, cycle, layer and test-registration checks before builds in both pre-commit and CI. Measure time to the first useful diagnostic on a violating change and verify no build or test matrix starts.
+
 Allowlist only an exact unresolved edge or cycle with its reason, owner and removal condition. Reject new violations even if another disappears. Detect obsolete entries and remove them after repairs. Verify an adjacent violation still fails. Document the layer map and rerun command with the project's contributor guidance.
 
 Use [local-git-gates](../local-git-gates/SKILL.md) for hook, runner and CI integration. Supply a whole-graph check that detects cycles through unchanged files.

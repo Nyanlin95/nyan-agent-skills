@@ -57,6 +57,8 @@ Keep complete required journeys where the repository uses feature slices. Use [C
 
 Handle paths as opaque data with NUL-delimited Git output and argument arrays. Avoid line-split filename parsing, shell interpolation, and `eval`. Test spaced, dash-leading, metacharacter, renamed, deleted, and unclassified paths.
 
+Run cheap static checks before builds or test matrices in pre-commit and the first CI stage. For manifest-based routing, compare all discovered browser and end-to-end tests in the candidate snapshot against owner or shard registrations. Fail on an unregistered file. Run the boundary checker here too, including forbidden transitive paths from shared UI to backend code. Verify each failure prevents expensive jobs from starting.
+
 ## Add enforced constraints
 
 Use [dev-process-dependency-boundaries-and-git-gates](../dev-process-dependency-boundaries-and-git-gates/SKILL.md) for dependency rules and selection measurements. Read [Enforced constraints](references/enforced-constraints.md) for regression rules, path-scoped constraints, or performance budgets. Keep check logic with its existing owner and integrate through the canonical gate; preserve project conventions and justify measurement limits.
@@ -75,6 +77,8 @@ Use [dev-process-dependency-boundaries-and-git-gates](../dev-process-dependency-
 10. Decide checkpoint ownership on each attempt from the provider's job records, not from the scheduling label. Fresh-retry when assignment moves to another runner.
 
 Read [CI and self-hosted execution](references/ci-self-hosted.md) for persistent-runner state, cache ownership, credential boundaries, evidence, and availability. Read [CI retries and checkpoints](references/ci-retry-and-checkpoints.md) when a plan resumes, retries, or pins jobs to runners. Treat a queued, offline, cancelled, or missing run as incomplete remote proof; do not change runner infrastructure or purchase capacity merely to make a status green.
+
+Cap each batch by usable CPU affinity, CPU quota, available memory and container limits, accounting for per-worker memory and nested parallelism. Default to one worker when capacity is unknown. Log the inputs and chosen cap for every batch.
 
 ## Execute and retain truthful results
 

@@ -32,6 +32,10 @@ Reconcile uncertain submissions independently of newer edits. Clear only the ack
 
 Use existing interaction primitives and verification tools. Add dependencies, persistent caching, virtualization, workers, or memoization only for a concrete requirement or measured constraint. Check installed versions and current official documentation before relying on framework-specific caching, prefetch, rendering, library behavior, or numerical performance thresholds.
 
+- Bind submission disabling to the action's own pending state. Preserve permission and validity guards. Click during a background refresh and verify one accepted submission.
+- Route polling through the shared reconciliation interval policy. Keep raw interval literals out of screens.
+- Require explicit activation of the action button for approvals, sends, rejections, deletions, publishing and handoffs. Preserve focused Enter, Space and assistive activation. Reject single-key shortcuts and modified Enter shortcuts for these actions.
+
 ## Prove the changed contract
 
 1. Run the repository's checks for the affected paths.
