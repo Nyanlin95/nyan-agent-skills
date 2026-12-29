@@ -14,7 +14,7 @@
   "nyan-editorial": "Develop ideas and draft or review source-grounded campaign, social, article, and learning content while preserving author judgment and project voice.",
   "nyan-ui-visual-review": "Distill or scaffold visual foundations and critique compositions across media, including agent interfaces, using binding grid contracts, measured audits, rendered evidence, and verified optical exceptions.",
   "omelet-orchestrator": "Orchestrate grounded work through a thin skill router, with required Stageshow and Nyan visual guidance for all UI and visual work.",
-  "perf-hillclimb": "Improve application and agent performance one measured change at a time with statistical checks and a fresh holdout.",
+  "perf-hillclimb": "Use profiles and past trials to prioritize application and agent optimizations. Verify gains with a frozen benchmark and a fresh holdout.",
   "simplified-technical-writing": "Rewrite technical prose in strict or STE-flavored Simplified Technical English.",
   "ui-copy-review": "Review interface copy and recovery language with compact quick findings or a full state and accessibility review.",
   "user-testing-chaos-and-random-input": "Run seeded random and careless input so a crash, lost state, or broken layout can be replayed.",
