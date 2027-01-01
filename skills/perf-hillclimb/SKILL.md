@@ -13,7 +13,7 @@ Before any measurement, calibration, dispatch or holdout access, open the [decis
 
 1. Name the user complaint and the layer most likely to own it.
 2. Choose one metric and the direction that counts as better.
-3. Set a ceiling from the user's target or the default targets below.
+3. Set a ceiling from the user's target or the [default targets](references/default-targets.md).
 4. Choose a fast signal for screening only. Define the end-to-end metric and regression limits for latency, memory and error rate before tuning. For small whole-run samples such as CI jobs, predeclare a worst-run limit in place of optional P95/P99 guards that cannot be estimated reliably. Record those percentiles as NA. Never replace a required percentile target or guard.
 5. Define invariants and outcome thresholds. Require equivalent deterministic results except for explicitly authorized differences fixed in advance. For stochastic outputs, freeze the rubric and tolerances before measuring.
 6. Fix the scope: the paths, services, and settings you may change.
@@ -26,14 +26,7 @@ Ground each choice in a realistic workload: data size, tenant count, history dep
 
 ## Default targets
 
-Use matching defaults if the user gives no target; otherwise agree on a workload-specific ceiling.
-
-| Layer | Metric | Default ceiling |
-| --- | --- | --- |
-| Backend/API | Response time | P50 < 200 ms, P95 < 1 s |
-| Database | Query time | P95 < 100 ms |
-| Frontend | Core Web Vitals | P75 LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1 |
-| Load | Capacity | 2x expected peak at < 1% errors |
+Use [default targets](references/default-targets.md) only for a matching metric without a user target; otherwise agree on a workload-specific ceiling.
 
 ## Select the workload
 
@@ -48,15 +41,13 @@ Use [agent-systems-primitives](../agent-systems-primitives/SKILL.md) to identify
 1. Print one summary line per run with the metric, completed work, errors and guardrail measurements. Count externally useful results independently of internal operations.
 2. Define expected work per input, any justified counting tolerance and the acceptable score range for a neutral simplification.
 3. Verify the guard on the original revision.
-4. Freeze the harness, fixtures, guards, workload, warmup, cache policy, host, worker limits and configuration. Record their identities.
-5. Freeze the independent unit, aggregation, sample sizes, guard limits and meaningful gain before comparing candidates. Use the same metric for calibration, gain, inference and holdout. Retain every started request. Predeclare identical handling of failures and timeouts on both sides. Never silently drop missing outcomes from percentiles. Use a deadline cap only for an agreed capped metric. Withhold an uncapped target claim if censoring prevents measuring it. For rates divide total events by total opportunities.
-6. Run at least five independent A/A comparisons on identical builds of the current best. Match each comparison to the planned trial size and mix using calibration data outside the holdout. Record the median absolute gap between the two aggregate scores as noise in metric units.
+4. [Stabilize the host](references/faster-trials.md) before calibration. Freeze the harness, fixtures, guards, workload, warmup, cache policy, host, worker limits and configuration. Record their identities and keep the harness read-only.
+5. Freeze the independent unit, aggregation, sample plan, guard limits and meaningful gain before comparing candidates. Use the same metric for calibration, gain, inference and holdout. Retain every started request. Predeclare identical handling of failures and timeouts on both sides. Never silently drop missing outcomes from percentiles. Use a deadline cap only for an agreed capped metric. Withhold an uncapped target claim if censoring prevents measuring it. For rates divide total events by total opportunities.
+6. Run at least five independent A/A comparisons on identical builds of the current best. Match each comparison to the planned trial size (sequential cap where used) and mix using calibration data outside the holdout. Record the median absolute gap between the two aggregate scores as noise in metric units.
 
 Verify each new microbenchmark against a trace or generated code to confirm it executes the intended work. Report its median and spread alongside the frozen aggregate.
 
-Refresh calibration after promotion, whenever the design changes, and on resume if conditions changed. For cumulative comparisons use a matching original-build calibration. If the budget cannot support valid calibration and scoring, report the evidence gap.
-
-Separate scheduling changes from product improvements. If competing work, throttling or a change in worker count disrupts a comparison, repeat the affected baseline and candidate under matched conditions. When concurrency itself is the experiment, hold the workload and other limits fixed and compare errors as well as speed.
+Follow [calibration and disruption rules](references/faster-trials.md#refresh-calibration-and-handle-disruptions).
 
 If the harness cannot separate an easy case from the complaint case, revise the workload or metric before continuing.
 
@@ -64,7 +55,7 @@ Keep the original revision reproducible for cumulative scores. Start with it as 
 
 ## Profile before guessing
 
-Profile the complaint end to end using [system diagnosis](references/system-diagnosis.md). Start with the largest actionable share of critical-path time or the limiting resource for capacity. Record why you skip any layer. Ground each hypothesis in a named mechanism from the profile. Order candidates cheapest first:
+Profile the complaint end to end using [system diagnosis](references/system-diagnosis.md). Start with the largest actionable share of critical-path time or the limiting resource for capacity. Record why you skip any layer. Ground each hypothesis in a named mechanism from the profile. Check [hypothesis history](references/hypothesis-generation.md) by layer, mechanism and target. Skip repeats unless conditions changed, and log why. Order candidates cheapest first, favoring untried mechanisms on ties:
 
 1. Don't do it.
 2. Do it once, not again.
@@ -89,6 +80,8 @@ Before the first candidate, write a [candidate table](references/system-diagnosi
 7. Promote B only if it qualifies. Otherwise restore A by undoing only the candidate, preserving unrelated edits.
 8. Log every outcome and update the checkpoint. Keep each accepted change independently reviewable. Commit only when authorized.
 
+Parallelize preparation outside timed runs. Reset state between sides. Never time candidates concurrently on one machine or across shared bottlenecks.
+
 ## Protect the comparison
 
 - Before promotion, confirm the intervention from independent evidence and log its coverage. An inactive intervention is an implementation failure, not a refuted hypothesis. Mark missing confirmation inconclusive.
@@ -104,14 +97,21 @@ Before the first candidate, write a [candidate table](references/system-diagnosi
 Require green guards, a confirmed intervention, intact work and compliance with every predeclared limit. Mark the comparison inconclusive if required evidence is missing or a required percentile lacks enough observations.
 
 - Subtract the aggregate scores in the favorable direction. Require a gain of at least twice the A/A noise and at least 3% of the absolute A score. For bounded rates or baselines at or below a predefined near-zero threshold, replace the percentage requirement with a positive absolute floor in metric units.
-- Require a two-sided paired randomization test with `p < 0.05`. Independently randomize order per matched unit in every stage. Swap whole paired records and recompute the absolute aggregate gap under each assignment. Count ties and undefined permutations as at least as extreme. Enumerate small designs or predeclare a Monte Carlo sample count and use (extreme draws + 1)/(draws + 1).
-- Size confirmation and holdout for power before screening. Five pairs only screen because the smallest exact two-sided p is 2/32. Six independent pairs make significance possible, never guaranteed. Keep correlated repeats in one unit.
+- Predeclare one two-sided paired test per gain decision before screening. Require `p < 0.05`. Default to [fixed-sample paired randomization](references/faster-trials.md#fixed-sample-randomization). Only dev confirmation may substitute an always-valid sequential test from the same reference.
+- Independently randomize order per matched unit in every stage. Size confirmation and holdout for power before screening. Keep correlated repeats in one unit.
 - Reject a failed confirmation. Never sample until significant. Treat per-attempt significance as provisional across repeated tries.
 - Prefer the smallest readable diff that retains most of the gain. Reject unjustified duplication or complexity. Allow a clean simplification as a separate neutral keep only when a predeclared paired confidence interval for the change lies within the predefined neutral range and all guards pass. Claim no speedup.
 
+## Optional faster modes
+
+Predeclare each option before screening. Keep all guards, gain thresholds and fresh holdout requirements.
+
+- Use [faster trials](references/faster-trials.md) for sequential confirmation, batch screening or covariate adjustment. Use instruction or simulated-cycle counts only to screen CPU-bound paths.
+- Start [candidate prediction](references/candidate-prediction.md) in shadow mode. Allow only ordering or deferral with random audits, independent picks and logged outcomes. Only the frozen benchmark can establish a win.
+
 ## Recover from a stall
 
-After three consecutive attempts without a keep, advance one rung per unsuccessful strategy. Skip unavailable options with a recorded reason.
+Count a completed batch once for stalls. After three consecutive attempts or batches without a keep, advance one rung per unsuccessful strategy. Skip unavailable options with a recorded reason.
 
 1. Re-profile the current best and refresh A/A.
 2. Pivot to another category or layer in the profile.
@@ -123,9 +123,9 @@ Reset the ladder after a measurable win. On exhaustion, re-rank remaining layers
 
 ## Score the holdout
 
-1. Compare the original and current best on a fresh slice every three keeps and once on the reserved final slice. Apply the same randomized design, guards, effect floor and significance gate to cumulative gains. For a neutral-only climb apply the neutral interval rule instead.
+1. Compare the original and current best on a fresh slice every three keeps and once on the reserved final slice. Apply the same randomized design using fixed-sample paired randomization, with the same guards, effect floor and significance gate to cumulative gains. For a neutral-only climb apply the neutral interval rule instead.
 2. On any hard safety, integrity or correctness failure, stop trials and restore the last known safe revision within scope. Preserve unrelated edits. Reconcile outstanding effects before restarting. Reverting code cannot undo external actions.
-3. Retire each exposed slice. Pause promotion after a failed or inconclusive checkpoint. Diagnose on dev and require a corrected candidate to pass dev confirmation and a fresh, preallocated checkpoint before resuming. If none remains, stop and report the gap. Never borrow the final slice or repeat an unchanged comparison to chase significance.
+3. Retire each exposed slice. Pause promotion after a failed or inconclusive checkpoint. Diagnose on dev. After several keeps, bisect them on a filtered dev workload only if it reproduces the failure. Require a corrected candidate to pass dev confirmation and a fresh, preallocated checkpoint before resuming. If none remains, stop and report the gap. Never borrow the final slice or repeat an unchanged comparison to chase significance.
 4. Score the final slice once. Treat interrupted or incomplete final scoring as inconclusive. Claim the target only if the final slice passes and meets the target. Report a dev gain that fails to reproduce as possible overfit. Withhold a verified win if fresh holdout evidence is missing or inconclusive.
 
 ## Related skills
@@ -139,6 +139,7 @@ Reset the ladder after a measurable win. On exhaustion, re-rank remaining layers
 
 Report:
 
+- optional modes, costs, stopping look and reason, raw and adjusted effects, deferrals, audit results and independent picks
 - the metric, ceiling, and workload per layer
 - the baseline, final value and change on dev and holdout, using absolute changes for rates and near-zero or zero baselines
 - noise floors, pair counts, tests, work, errors, applicable percentiles or worst-run measurements, memory and checkpoint results
@@ -156,6 +157,4 @@ Grade each change to this skill with [blind performance labs](references/skill-g
 
 ## Sources
 
-Synthesized from Hill Climb by bendrucker (https://www.skillsdirectory.com/skills/bendrucker-hill-climb-claude) for the gated loop, and application-performance-performance-optimization by sickn33 (https://github.com/boisenoise/skills-collections/blob/fd52b51a21f89151424e03609bd1a549c3bd7a96/skills/antigravity-application-performance-performance-optimization/SKILL.md) for the layer coverage and default targets. Loop structure follows the pstack Hillclimb and Perf issue playbooks.
-
-Diagnostic and grading guidance: Brendan Gregg, "Performance Prompts" (SREcon26 EMEA).
+See [sources](references/sources.md).
