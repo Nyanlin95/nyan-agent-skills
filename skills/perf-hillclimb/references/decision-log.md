@@ -25,6 +25,10 @@ Keep one `decision.tsv`, a short `progress.md` and sanitized run files together 
 | status | kept, reverted, crash or near-miss for attempts. Use NA for score-only rows |
 | note | Decision reason, evidence path, next idea and any recovery action |
 
+In `hypothesis`, name the independent observation that will prove the intervention is active. In `note`, cite the diagnostic evidence, whether the intervention took effect, and the share of the workload covered. If it did not take effect, mark the attempt `reverted` and record an implementation failure in `note`. Record unknown coverage as `NA`.
+
+Store the pre-edit candidate table as `candidates.md` beside `decision.tsv`, and update it when re-profiling changes the candidates.
+
 Use `near-miss` only for a restored, guard-clean candidate with promising but insufficient evidence. Use `crash` for an aborted execution and `reverted` for other rejected candidates. Label neutral keeps explicitly with their interval and bounds. Record holdout outcomes in `note` with the slice ID and original A revision.
 
 Name sanitized files by ID, stage, pair and side. Preserve run order, environment, frozen input identities and commands so another session can reproduce the comparison. Keep summaries in the log and sanitized samples on disk.

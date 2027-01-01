@@ -86,6 +86,10 @@ Try the cheapest applicable lever first.
 - Profile: k6, Locust, Artillery, or JMeter with realistic tenant mix, run against a non-production environment.
 - Candidates: apply the relevant layer's fixes to the first resource that saturates. Re-run the load test after each kept change.
 
+## System diagnosis tools
+
+On Linux, use `/proc/stat` and `vmstat` for an initial resource overview, `perf stat` for hardware counters, and `perf record` for CPU attribution. Use eBPF `klockstat` for lock waits and Ftrace `timerlat` for timer latency when available. Follow the diagnostic safety rules before collecting data.
+
 ## Monitoring
 
 Within authorized monitoring scope, keep the gains visible:
