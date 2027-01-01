@@ -1,6 +1,6 @@
 ---
 name: local-git-gates
-description: Design, install, review, or improve repository-local Git hooks and verification gates, including their agreement with CI and self-hosted execution. Use for pre-commit/pre-push checks, changed-path or dependency-aware routing, exact-commit qualification, reproducible gate commands, hook or runner verification, integration of existing checks. Use also to speed up local checks and test suites while preserving coverage. Derive commands and policy from the target repository; keep one gate owner and distinguish working-tree feedback from publication proof.
+description: Design, install, review, or improve repository-local Git hooks and verification gates, including their agreement with CI and self-hosted execution. Use for pre-commit/pre-push checks, changed-path or dependency-aware routing, exact-commit qualification, reproducible gate commands, hook or runner verification, and integration of existing checks. Use also to minimize runtime tests by behavioral impact, prune low-value tests, or speed up feedback. Derive commands and policy from the target repository; keep one gate owner and distinguish working-tree feedback from publication proof.
 ---
 
 # Local Git Gates
@@ -15,7 +15,7 @@ Keep hooks small and one project-owned runner responsible for planning, routing,
 4. Map each enforcement point to its revision context, selected checks, prerequisites, and success criteria.
 5. Preserve unrelated work and existing hook-manager conventions.
 
-Complete authorized local changes without repeated approval for ordinary routing or verification decisions. Treat an explicit installation request as authority for its required repository-local configuration. Ask before replacing an unknown hooks path, changing global configuration, creating a separate worktree, configuring remote rules or runner services, or expanding beyond the requested scope. Do not infer commit, push, merge, deployment, or credential authority from gate work.
+Treat an explicit installation request as authority for its required repository-local configuration. Ask before replacing an unknown hooks path, changing global configuration, creating a separate worktree, configuring remote rules or runner services, or expanding beyond the requested scope. Do not infer commit, push, merge, deployment, or credential authority from gate work.
 
 ## Separate feedback from qualification
 
@@ -41,23 +41,40 @@ Choose a publication execution model the repository can support. Prefer a clean 
 
 Treat interface flags as repository choices, not a required spelling. Keep check implementations with their existing owners; do not create a parallel verification framework.
 
+## Decide what deserves a test
+
+Recommend and run the fewest runtime tests possible. Start with zero. Prefer existing lint, type and static checks. Stop there when they establish the changed behavior.
+
+For each proposed test, name a consequential failure the selected checks would miss. Reuse the narrowest existing case first. Add a test only for a remaining gap in complex logic, state transitions, integration behavior, security, data integrity or recovery. Stop as soon as those risks are covered. A single journey can cover several risks. Avoid repeating it at every layer or adding tests to meet a count.
+
+During suite cleanup, ask what consequential failure each assertion would catch. Delete trivial assertions, duplicate cases and checks that merely restate implementation details. Remove obsolete registrations in the same change. For example, drop a test that repeats the exact SQL text and keep the case proving a stale writer cannot report success. Judge the result by the failures still detectable. A smaller test count alone says nothing about lost protection.
+
 ## Route by ownership and dependency
 
-1. Map known paths to complete existing feature checks and their consumers.
-2. Include both old and new ownership for renames and retain old ownership for deletions and type changes.
-3. Compute the union and transitive affected closure for multiple owners.
-4. Retain required static checks and shared foundation checks according to repository policy.
-5. Broaden to full qualification for shared configuration, gate policy, security, runtime, storage, migrations, contracts, coupled owners, or uncertain impact where narrower coverage is unproven.
-6. Allow hygiene-only handling only for known documentation paths outside executable gate or release policy.
-7. Validate selected command wiring and required test inventory before expensive service setup.
-8. Treat renamed or deleted owners as both old and new ownership. A manifest or runner that still requires a deleted file fails planning.
-9. Emit the plan as data (selected owners, closure, prerequisites, required checks, and per-entrypoint commands) and let CI and hooks replay it. A selector returned by the plan must replan against current source when reused.
+Classify the actual change before selecting commands. Use paths to find owners and consumers, then select the smallest checks that exercise the changed behavior.
 
-Keep complete required journeys where the repository uses feature slices. Use [CI and self-hosted execution](references/ci-self-hosted.md) when splitting execution into independently retryable jobs or qualifying routing-only changes. Fail on required missing, empty, disabled, exclusive, unwired, or skipped coverage according to the repository's test policy. Do not import another project's ban on a test type or its provider/performance requirements. State what each lane actually proves.
+| Change | Required verification |
+| --- | --- |
+| Comments, formatting or writing style only | None |
+| Mechanical refactoring with verified equivalent behavior | Static checks only |
+| Business logic, including state transitions and edge cases | Smallest sufficient set of affected logic tests |
+| Integration behavior | Only journeys needed to exercise the changed interaction |
+| Shared contract or schema | Checks for affected consumers |
+
+Distinguish prose edits from changed instructions, directives or executable examples. Treat a formatter-only diff as cosmetic only when it preserves semantics. A helper rename inside an adapter needs static checks when equivalence is established. A change to how the adapter handles a timeout needs the affected recovery journey. Touching an integration file alone never selects its suite.
+
+1. Include both old and new owners for renames and the previous owner for deletions.
+2. Combine obligations across mixed changes and trace changed contracts through their transitive consumers.
+3. Broaden only where impact remains uncertain or an explicit release policy requires it.
+4. Record a reason for an intentional no-check plan. Reject missing inputs, unresolved scope or failed discovery as evidence for skipping checks.
+5. Validate selected commands and required registrations before expensive setup.
+6. Emit the plan for hooks and CI with owners, dependencies, prerequisites and selected commands. Replan against current source when reusing a selector.
+
+Use [CI and self-hosted execution](references/ci-self-hosted.md) for job splits and routing-only changes. Fail on missing, empty, disabled, exclusive, unwired or skipped checks required by the selected plan.
 
 Handle paths as opaque data with NUL-delimited Git output and argument arrays. Avoid line-split filename parsing, shell interpolation, and `eval`. Test spaced, dash-leading, metacharacter, renamed, deleted, and unclassified paths.
 
-Run cheap static checks before builds or test matrices in pre-commit and the first CI stage. For manifest-based routing, compare all discovered browser and end-to-end tests in the candidate snapshot against owner or shard registrations. Fail on an unregistered file. Run the boundary checker here too, including forbidden transitive paths from shared UI to backend code. Verify each failure prevents expensive jobs from starting.
+Run selected static checks before builds or test matrices in pre-commit and the first CI stage. For manifest-based routing, compare all discovered browser and end-to-end tests in the candidate snapshot against owner or shard registrations. Fail on an unregistered file. Include selected boundary checks here, including forbidden transitive paths from shared UI to backend code. Verify each failure prevents expensive jobs from starting.
 
 ## Add enforced constraints
 
@@ -72,7 +89,7 @@ Use [dev-process-dependency-boundaries-and-git-gates](../dev-process-dependency-
 5. Separate development feedback, integration, release qualification and deployment readiness through [Publication qualification](references/publication-qualification.md). Preserve deterministic substitutes and retained live lanes. Follow the repository's explicit automatic or manual deployment boundary. Do not add a new manual button or full gate; honor a manual full recheck only where the repository already defines one.
 6. Preserve existing required-status names and trigger behavior unless changing them is in scope.
 7. Verify remote protection separately before describing publication as protected.
-8. Make CI repeat cheap static checks even when local hooks exist, because hooks can be bypassed. CI never accepts a receipt produced on a developer machine. A remote promotion accepts a source receipt only when CI produced it and its digest verifies ([Publication qualification](references/publication-qualification.md)).
+8. Run selected static checks in CI even when local hooks exist. CI never accepts a receipt produced on a developer machine. A remote promotion accepts a source receipt only when CI produced it and its digest verifies ([Publication qualification](references/publication-qualification.md)).
 9. Size nested timeouts: each job timeout must exceed its steps' timeouts plus setup and teardown margin.
 10. Decide checkpoint ownership on each attempt from the provider's job records, not from the scheduling label. Fresh-retry when assignment moves to another runner.
 
@@ -95,13 +112,13 @@ Distinguish regenerable fixtures from pinned original evidence. When a check req
 
 Use a checkout lock and fresh run-specific evidence directories when concurrent gates or persistent runners can mix results. Keep planning read-only. Do not count stale artifacts, pending checks, timeout, cancellation, or a previous successful run as this attempt's proof. Keep evidence proportional; do not add a reporting service for a small hook.
 
-Never bypass checks with `--no-verify`, `continue-on-error`, success fallbacks, or suppressed failures. Do not weaken coverage or increase budgets merely to obtain a passing result.
+Never bypass checks with `--no-verify`, `continue-on-error`, success fallbacks, or suppressed failures. Fix real failures. Never hide a regression by deleting its only meaningful check or raising a budget to pass.
 
-## Speed up feedback without losing coverage
+## Speed up feedback
 
-Use [Gate performance](references/gate-performance.md) to diagnose slow checks, share static analysis, tune worker counts and isolate browser tests. Start with the measured bottleneck. Preserve the canonical plan, required assertions, failure behavior, retry policy and qualification boundaries. Allow independent checks to share immutable inputs.
+Use [Gate performance](references/gate-performance.md) to diagnose the measured bottleneck. Separate savings from test selection and faster execution.
 
-Compare the selected and executed case identities before and after each change. Prove that a real defect still fails and a repair passes. Report end-to-end time, resource costs, run conditions and any unverified lanes. Keep experimental timings separate from enforced performance budgets.
+Explain which risks need runtime checks and which static checks suffice. Prove that a real defect still fails and a repair passes. Report end-to-end time, resource costs, run conditions and any unverified lanes. Keep experimental timings separate from enforced performance budgets.
 
 ## Install without surprises
 
@@ -115,14 +132,9 @@ Do not install dependencies globally or modify developer credentials. Preserve w
 
 ## Verify the changed boundary
 
-1. Run focused existing gate/installer/wrapper tests through actual CLI or hook entrypoints where available.
-2. Exercise a successful selection and a relevant failure/recovery path.
-3. Check malformed/empty ref input, deletion, new branch, missing base, divergent history, and multiple refs when pre-push parsing changes.
-4. Check dirty tracked/staged/untracked state, mismatched tips, inherited Git context, and post-check mutation when qualification changes.
-5. Check plan/CI agreement, missing required coverage, status propagation, timeouts, and current-attempt evidence when those owners change.
-6. Exercise cold/warm cache, invalid ownership/link rejection, and recovery when persistent cache behavior changes.
-7. Run the selected target-repository gate through the final changed entrypoint.
-8. Run `git diff --check` on the cohesive change.
+Apply the same minimum to gate changes. Select only the risk introduced by the diff. For example, a change to missing-base handling may need one existing pre-push case proving it cannot silently skip checks. Leave unrelated ref, cache and installer cases out.
+
+Use the affected public entrypoint when runtime evidence is necessary. Reuse one failing input and its repair where that demonstrates both rejection and recovery. Respect mandatory repository checks and distinguish them from additional recommendations.
 
 Use isolated test repositories and disposable service/data locations. Follow the target's testing conventions; do not require tests that import private helper internals or install hooks into the user's active checkout merely to test an installer. Verify generated tracked inputs' encoding and line endings where relevant.
 

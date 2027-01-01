@@ -8,7 +8,7 @@ Treat self-hosted execution as the canonical gate running on a persistent machin
 - Resolve the real event base with enough fetched history; select full qualification for valid but unavailable history or manual events without a meaningful base.
 - Reject malformed revision input and planning failures.
 - Keep a stable required status present for every event it is intended to gate; do not use path filters that leave that status absent.
-- Execute a proven hygiene-only plan before skipping language runtimes, dependencies, browsers, or services. A failed or malformed plan must never activate the skip.
+- Publish the planner decision for a verified no-check change without launching verification jobs. For static-only changes, provision only the tools they need. Never treat a failed or malformed plan as a successful skip.
 - Preserve required job identity and workflow provenance deliberately when combining or reusing workflows; matching a job name alone does not prove compatibility with remote rules.
 - Keep fixed-feature supplemental checks distinct from qualification of the event's actual diff.
 
@@ -16,10 +16,10 @@ Use repository-appropriate minimum permissions, pinned actions where that is the
 
 Keep untrusted pull-request code outside privileged persistent runners and credential-bearing execution unless the repository has an explicitly approved isolation design. Inspect workflow triggers and trust boundaries before adding self-hosted coverage. Repository files establish configured behavior; live runner state and remote rules require separate inspection.
 
-## Split execution without losing coverage
+## Split selected checks across jobs
 
 - Assign suites to the owner of the behavior or shared fixture. Keep cases that depend on the same lifecycle together. Keep business rules at the lowest layer that proves them and retain browser journeys for user-visible wiring, recovery, and layout.
-- Compare native discovery before and after the split using stable case identities, including their entrypoint and execution configuration. Check for missing cases, duplicates, and unowned selectors. Keep shared consumers and whole-suite obligations when an audited consumer can select a smaller named group within a suite.
+- For scheduling-only changes, compare native discovery before and after the split using stable case identities, including their entrypoint and execution configuration. Check for missing cases, duplicates, and unowned selectors. Keep shared consumers and whole-suite obligations when an audited consumer can select a smaller named group within a suite.
 - Project local rerun commands and CI jobs from the same canonical plan. Bind the plan handed between jobs to its digest, candidate, and base. Reconstruct expected jobs and case identities in the final verifier. Require passing evidence from every selected job before completing the stable gate status.
 - If the repository supports routing-only qualification, classify the exact committed range using trusted policy. Narrow only proven selection and projection edits that preserve execution, discovery, prerequisites, coverage guards, and receipt verification. Include the normal obligations from every other changed path. Exercise narrow, mixed, unknown, and full-release cases through the public planner.
 - Size concurrency to verified eligible runner capacity and fixture isolation. Default to serial execution when jobs share mutable resources. When evaluating CI speed, compare the same cases in cold, warm, and failed-job replay trials. Record elapsed time to the final gate, total runner minutes including failed attempts, and time spent in queue, setup, execution, and verification. Label local measurements and unavailable hosted timings.

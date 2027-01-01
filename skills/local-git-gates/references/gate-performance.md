@@ -3,12 +3,12 @@
 ## Establish a comparable baseline
 
 1. Capture the revision, dirty inputs, runner versions, hardware limits, worker count, fixture mode and canonical selection.
-2. Record the full case identities, including repeated cases, projects, profiles, viewports, skips and retries. Retain the assertions and failure paths behind those names.
+2. Record the full case identities, including repeated cases, projects, profiles, viewports, skips and retries. Identify the distinct failures those cases can detect.
 3. Time the public command from invocation through cleanup. Break out planning, build, fixture startup, analysis, execution and reporting where observable. Use a monotonic clock.
 4. Repeat the unchanged baseline to estimate noise. Keep cold and warm results separate.
 5. Profile the longest dependency chain. Check CPU, peak memory, I/O, compiler requests and transferred bytes, database load or queue time as relevant. Distinguish elapsed time from summed parallel work.
 
-Choose one change at a time. Follow the repository's benchmark protocol and resource limits. Keep genuine timeout, concurrency and recovery tests intact.
+Choose one change at a time. Follow the repository's benchmark protocol and resource limits. Preserve meaningful timeout, concurrency and recovery scenarios. Apply the [test selection policy](../SKILL.md#decide-what-deserves-a-test) before benchmarking runner changes.
 
 ## Match the change to the bottleneck
 
@@ -37,7 +37,7 @@ Choose one change at a time. Follow the repository's benchmark protocol and reso
 ## Verify the result
 
 1. Compare like-for-like baseline and candidate runs with identical reporting boundaries. Include setup and teardown on both sides.
-2. Compare the case inventories with multiplicity and inspect any change to assertions, skips, retries, thresholds or timeouts. Reject unexplained differences even when totals match.
+2. For runner-only comparisons, match case inventories including repetitions, assertions, skips, retries, thresholds and timeouts. Report savings from deliberate pruning or narrower selection separately from faster execution of equivalent work.
 3. Exercise the changed failure boundary through the public runner. Confirm the final status fails when one concurrent check fails and recovers after repair.
 4. Repeat the winning configuration on an independent run against the final source. Check resource costs as well as latency.
 5. Report measured ranges and uncertainty. Label local samples, hosted results and unmeasured effects separately. Keep the simpler path when a gain does not repeat or violates a guardrail.
